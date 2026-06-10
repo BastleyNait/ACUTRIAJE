@@ -16,6 +16,7 @@
 # next.js
 /.next/
 /out/
+/guias_essalud/
 
 # production
 /build

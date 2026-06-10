@@ -1,0 +1,782 @@
+[
+{
+"id_paciente": "d290f1ee-6c54-4b01-90e6-d701748f0851",
+"input": {
+"motivo_consulta": "Paciente masculino de 65 años con dolor opresivo en el centro del pecho irradiado a brazo izquierdo, sudoración y falta de aire.",
+"sintomas_presentes": ["Dolor torácico", "Disnea", "Sudoración nocturna"],
+"duracion_sintomas": "45 minutos",
+"alergias": "Ninguna",
+"medicamentos_actuales": "Losartán 50mg/día, Atorvastatina 20mg/día",
+"antecedentes_personales": "HTA, Dislipidemia",
+"antecedentes_familiares": "Padre falleció de infarto a los 60 años",
+"signos_vitales": {
+"PA": "90/60",
+"FC": 115,
+"Temp": 36.5,
+"SpO2": 92
+},
+"habitos": "Fumador activo"
+},
+"ground_truth": {
+"diagnostico_presuntivo": "Infarto Agudo de Miocardio (IAM)",
+"codigo_cie10": "I21.9",
+"prioridad": "1",
+"razonamiento": "Dolor torácico típico, hipotensión, taquicardia e hipoxemia en paciente con factores de riesgo cardiovascular. Riesgo inminente de muerte.",
+"especialidad_derivacion": "Cardiología"
+}
+},
+{
+"id_paciente": "4b5e8c10-a29d-4876-b51c-7f5e13a96860",
+"input": {
+"motivo_consulta": "Paciente refiere fiebre alta, escalofríos, tos con flema purulenta y dificultad para respirar de 3 días de evolución.",
+"sintomas_presentes": ["Fiebre", "Tos", "Disnea"],
+"duracion_sintomas": "3 días",
+"alergias": "Penicilina",
+"medicamentos_actuales": "Paracetamol 500mg condicional a fiebre",
+"antecedentes_personales": "Ninguno",
+"antecedentes_familiares": "Ninguno relevante",
+"signos_vitales": {
+"PA": "110/70",
+"FC": 105,
+"Temp": 39.2,
+"SpO2": 91
+},
+"habitos": "No fumador"
+},
+"ground_truth": {
+"diagnostico_presuntivo": "Neumonía adquirida en la comunidad",
+"codigo_cie10": "J15.9",
+"prioridad": "2",
+"razonamiento": "Infección respiratoria baja con compromiso sistémico (fiebre alta) y compromiso respiratorio evidente por taquipnea implícita y baja saturación (91%). Requiere atención rápida.",
+"especialidad_derivacion": "Neumología"
+}
+},
+{
+"id_paciente": "18c28a8d-1f64-4e35-a7b5-27a3c3968d87",
+"input": {
+"motivo_consulta": "Dolor abdominal que inició en epigastrio y migró a fosa ilíaca derecha, asociado a náuseas y vómitos.",
+"sintomas_presentes": ["Dolor abdominal", "Náuseas", "Vómitos", "Fiebre"],
+"duracion_sintomas": "12 horas",
+"alergias": "Ninguna",
+"medicamentos_actuales": "Ninguno",
+"antecedentes_personales": "Ninguno",
+"antecedentes_familiares": "Ninguno",
+"signos_vitales": {
+"PA": "120/80",
+"FC": 95,
+"Temp": 38.0,
+"SpO2": 98
+},
+"habitos": "Bebedor ocasional"
+},
+"ground_truth": {
+"diagnostico_presuntivo": "Apendicitis aguda",
+"codigo_cie10": "K35.8",
+"prioridad": "3",
+"razonamiento": "Cuadro clínico clásico de apendicitis aguda. Paciente estable hemodinámicamente, pero requiere evaluación quirúrgica pronta para evitar peritonitis.",
+"especialidad_derivacion": "Cirugía General"
+}
+},
+{
+"id_paciente": "e0d8b2d1-0f47-4933-8a1a-4a22b7a4c7e6",
+"input": {
+"motivo_consulta": "Mujer joven acude por ardor al orinar, aumento en la frecuencia miccional y presencia de sangre en la orina.",
+"sintomas_presentes": ["Diuresis alterada", "Hematuria"],
+"duracion_sintomas": "2 días",
+"alergias": "Sulfas",
+"medicamentos_actuales": "Ibuprofeno 400mg ocasional",
+"antecedentes_personales": "Infecciones urinarias a repetición",
+"antecedentes_familiares": "Madre con cistitis crónica",
+"signos_vitales": {
+"PA": "115/75",
+"FC": 80,
+"Temp": 37.2,
+"SpO2": 99
+},
+"habitos": "No fumadora"
+},
+"ground_truth": {
+"diagnostico_presuntivo": "Cistitis aguda no complicada",
+"codigo_cie10": "N30.0",
+"prioridad": "4",
+"razonamiento": "Síntomas urinarios bajos sin fiebre alta ni signos de compromiso sistémico o sepsis. Requiere tratamiento pero no de forma inmediata.",
+"especialidad_derivacion": "Medicina Interna"
+}
+},
+{
+"id_paciente": "f5e9c91b-8b54-4a87-a2f2-8cd3d8544a4b",
+"input": {
+"motivo_consulta": "Dolor en región lumbar tras levantar una caja pesada en el trabajo. No irradia a piernas.",
+"sintomas_presentes": ["Dolor lumbar"],
+"duracion_sintomas": "1 día",
+"alergias": "Ninguna",
+"medicamentos_actuales": "Ninguno",
+"antecedentes_personales": "Obesidad grado 1",
+"antecedentes_familiares": "Ninguno",
+"signos_vitales": {
+"PA": "120/80",
+"FC": 75,
+"Temp": 36.8,
+"SpO2": 98
+},
+"habitos": "Sedentarismo"
+},
+"ground_truth": {
+"diagnostico_presuntivo": "Lumbalgia mecánica aguda",
+"codigo_cie10": "M54.5",
+"prioridad": "5",
+"razonamiento": "Dolor osteomuscular localizado secundario a esfuerzo físico, sin signos de alarma neurológica. Puede esperar atención en consultorio.",
+"especialidad_derivacion": "Traumatología"
+}
+},
+{
+"id_paciente": "82a8f8d6-6b22-498c-8f19-86e58498f3b1",
+"input": {
+"motivo_consulta": "Paciente traído por familiares por presentar desviación de la comisura labial, dificultad para hablar y desorientación de inicio súbito.",
+"sintomas_presentes": ["Confusión", "Cefalea"],
+"duracion_sintomas": "1 hora",
+"alergias": "Ninguna",
+"medicamentos_actuales": "Enalapril 20mg",
+"antecedentes_personales": "HTA mal controlada, Fibrilación auricular",
+"antecedentes_familiares": "Ninguno",
+"signos_vitales": {
+"PA": "190/110",
+"FC": 95,
+"Temp": 36.9,
+"SpO2": 95
+},
+"habitos": "Fumador inactivo"
+},
+"ground_truth": {
+"diagnostico_presuntivo": "Accidente Cerebrovascular (ACV) Agudo",
+"codigo_cie10": "I64.X",
+"prioridad": "1",
+"razonamiento": "Déficit neurológico focal agudo en ventana terapéutica. Emergencia tiempo-dependiente que requiere tomografía e intervención inmediata.",
+"especialidad_derivacion": "Neurología"
+}
+},
+{
+"id_paciente": "10b8d5e1-8c4d-4001-9a99-b1321458df8a",
+"input": {
+"motivo_consulta": "Paciente diabético tipo 1 traído por somnolencia, respiración agitada, aliento afrutado y vómitos persistentes.",
+"sintomas_presentes": ["Vómitos", "Confusión", "Fatiga"],
+"duracion_sintomas": "12 horas",
+"alergias": "Ninguna",
+"medicamentos_actuales": "Insulina glargina (no se aplicó últimas dosis)",
+"antecedentes_personales": "DM1 desde la infancia",
+"antecedentes_familiares": "Madre con hipotiroidismo",
+"signos_vitales": {
+"PA": "100/60",
+"FC": 120,
+"Temp": 37.0,
+"SpO2": 96
+},
+"habitos": "No fumador"
+},
+"ground_truth": {
+"diagnostico_presuntivo": "Cetoacidosis diabética",
+"codigo_cie10": "E10.1",
+"prioridad": "2",
+"razonamiento": "Descompensación metabólica grave con compromiso del sensorio (confusión) y taquicardia sugestiva de deshidratación severa.",
+"especialidad_derivacion": "Endocrinología"
+}
+},
+{
+"id_paciente": "c1f7b0a3-a0e2-45e3-85b4-d50d0a52a3b9",
+"input": {
+"motivo_consulta": "Dolor agudo intensísimo en región lumbar derecha que irradia a ingle, paciente no encuentra posición de alivio. Acompañado de náuseas.",
+"sintomas_presentes": ["Dolor lumbar", "Náuseas", "Hematuria"],
+"duracion_sintomas": "3 horas",
+"alergias": "AINEs",
+"medicamentos_actuales": "Ninguno",
+"antecedentes_personales": "Litiasis renal previa",
+"antecedentes_familiares": "Padre con cálculos renales",
+"signos_vitales": {
+"PA": "150/95",
+"FC": 105,
+"Temp": 37.1,
+"SpO2": 99
+},
+"habitos": "Baja ingesta de líquidos"
+},
+"ground_truth": {
+"diagnostico_presuntivo": "Cólico renal (Litiasis urinaria)",
+"codigo_cie10": "N20.0",
+"prioridad": "3",
+"razonamiento": "Dolor severo incapacitante de inicio agudo. Hipertensión y taquicardia reactivas al dolor. Requiere analgesia pronta pero no hay compromiso vital inmediato.",
+"especialidad_derivacion": "Urología"
+}
+},
+{
+"id_paciente": "3b68f4e2-63b7-4b68-b7e3-0d5850b1bc7d",
+"input": {
+"motivo_consulta": "Diarrea acuosa y múltiples episodios de vómitos tras comer en la calle. Sensación de cansancio.",
+"sintomas_presentes": ["Vómitos", "Dolor abdominal", "Fatiga"],
+"duracion_sintomas": "24 horas",
+"alergias": "Ninguna",
+"medicamentos_actuales": "Ninguno",
+"antecedentes_personales": "Gastritis",
+"antecedentes_familiares": "Ninguno",
+"signos_vitales": {
+"PA": "110/70",
+"FC": 90,
+"Temp": 37.8,
+"SpO2": 98
+},
+"habitos": "Ninguno"
+},
+"ground_truth": {
+"diagnostico_presuntivo": "Gastroenteritis aguda",
+"codigo_cie10": "A09.9",
+"prioridad": "4",
+"razonamiento": "Cuadro gastrointestinal con signos de deshidratación leve. Constantes vitales dentro de rangos aceptables. Requiere hidratación y antieméticos.",
+"especialidad_derivacion": "Gastroenterología"
+}
+},
+{
+"id_paciente": "f0d04c81-8e0c-43df-92d5-a3d24c084f72",
+"input": {
+"motivo_consulta": "Dolor en ambas rodillas que empeora con el movimiento y mejora con el reposo. Rigidez matutina leve.",
+"sintomas_presentes": ["Artralgia"],
+"duracion_sintomas": "3 meses",
+"alergias": "Ninguna",
+"medicamentos_actuales": "Paracetamol condicional",
+"antecedentes_personales": "Sobrepeso",
+"antecedentes_familiares": "Madre con artrosis",
+"signos_vitales": {
+"PA": "125/80",
+"FC": 72,
+"Temp": 36.6,
+"SpO2": 98
+},
+"habitos": "Sedentario"
+},
+"ground_truth": {
+"diagnostico_presuntivo": "Osteoartritis de rodilla",
+"codigo_cie10": "M17.9",
+"prioridad": "5",
+"razonamiento": "Cuadro crónico, sin compromiso sistémico ni limitación aguda grave. Consulta pertinente para consulta externa regular.",
+"especialidad_derivacion": "Reumatología"
+}
+},
+{
+"id_paciente": "5d2b1f8c-4a3d-4291-a12e-a5cf2b07d6a5",
+"input": {
+"motivo_consulta": "Dificultad respiratoria de aparición súbita y dolor en el pecho tipo punzada. Paciente operado de rodilla hace 10 días.",
+"sintomas_presentes": ["Disnea", "Dolor torácico"],
+"duracion_sintomas": "2 horas",
+"alergias": "Ninguna",
+"medicamentos_actuales": "Ibuprofeno",
+"antecedentes_personales": "Postoperatorio reciente, inmovilización",
+"antecedentes_familiares": "Ninguno",
+"signos_vitales": {
+"PA": "100/65",
+"FC": 125,
+"Temp": 37.1,
+"SpO2": 88
+},
+"habitos": "Fumador activo"
+},
+"ground_truth": {
+"diagnostico_presuntivo": "Tromboembolismo Pulmonar (TEP)",
+"codigo_cie10": "I26.9",
+"prioridad": "1",
+"razonamiento": "Factores de riesgo altos para trombosis. Presentación súbita con hipoxemia grave y taquicardia. Compromiso vital inminente.",
+"especialidad_derivacion": "Neumología"
+}
+},
+{
+"id_paciente": "91a1005a-cd9d-4e94-a10c-bc3c69c5f838",
+"input": {
+"motivo_consulta": "Dolor abdominal en hipocondrio derecho continuo, que empezó después de comida copiosa. Febrícula y náuseas.",
+"sintomas_presentes": ["Dolor abdominal", "Náuseas", "Fiebre"],
+"duracion_sintomas": "8 horas",
+"alergias": "Ninguna",
+"medicamentos_actuales": "Ninguno",
+"antecedentes_personales": "Obesidad, cálculos biliares conocidos",
+"antecedentes_familiares": "Hermana con colecistectomía",
+"signos_vitales": {
+"PA": "135/85",
+"FC": 98,
+"Temp": 38.3,
+"SpO2": 98
+},
+"habitos": "Dieta rica en grasas"
+},
+"ground_truth": {
+"diagnostico_presuntivo": "Colecistitis aguda",
+"codigo_cie10": "K81.0",
+"prioridad": "2",
+"razonamiento": "Dolor focalizado sugestivo de inflamación vesicular con respuesta sistémica (fiebre y taquicardia). Requiere estudios de imagen e inicio de antibióticos urgentes.",
+"especialidad_derivacion": "Cirugía General"
+}
+},
+{
+"id_paciente": "249d9c8f-22a1-4357-bb03-2475ecb0ccb0",
+"input": {
+"motivo_consulta": "Dolor de cabeza intenso y sensación de mareos. Refiere haber abandonado su medicación para la presión hace un mes.",
+"sintomas_presentes": ["Cefalea", "Mareos"],
+"duracion_sintomas": "4 horas",
+"alergias": "Ninguna",
+"medicamentos_actuales": "Losartán (suspendido)",
+"antecedentes_personales": "HTA crónica",
+"antecedentes_familiares": "Ninguno",
+"signos_vitales": {
+"PA": "195/115",
+"FC": 85,
+"Temp": 36.8,
+"SpO2": 98
+},
+"habitos": "Sedentarismo"
+},
+"ground_truth": {
+"diagnostico_presuntivo": "Crisis hipertensiva (Urgencia hipertensiva)",
+"codigo_cie10": "I10.X",
+"prioridad": "3",
+"razonamiento": "Presión arterial severamente elevada con síntomas, pero sin focalización neurológica evidente ni falla cardíaca. Requiere control farmacológico rápido.",
+"especialidad_derivacion": "Medicina Interna"
+}
+},
+{
+"id_paciente": "f47eb0e1-bbcb-4d37-82a1-55030467b5e4",
+"input": {
+"motivo_consulta": "Paciente asmático acude por tos seca y sensación leve de falta de aire tras exponerse a polvo.",
+"sintomas_presentes": ["Tos", "Disnea"],
+"duracion_sintomas": "3 horas",
+"alergias": "Ácaros, Polvo",
+"medicamentos_actuales": "Salbutamol a demanda",
+"antecedentes_personales": "Asma bronquial",
+"antecedentes_familiares": "Madre asmática",
+"signos_vitales": {
+"PA": "120/80",
+"FC": 92,
+"Temp": 36.9,
+"SpO2": 95
+},
+"habitos": "Ninguno"
+},
+"ground_truth": {
+"diagnostico_presuntivo": "Exacerbación asmática leve",
+"codigo_cie10": "J45.9",
+"prioridad": "4",
+"razonamiento": "Broncoespasmo leve sin hipoxemia grave (SpO2 95%) ni taquicardia severa. Requiere terapia broncodilatadora.",
+"especialidad_derivacion": "Neumología"
+}
+},
+{
+"id_paciente": "9f27c3e1-d703-4f11-96d5-bb901e149f13",
+"input": {
+"motivo_consulta": "Dolor de cabeza tipo opresivo (en banda) desencadenado por estrés laboral. No presenta otros síntomas.",
+"sintomas_presentes": ["Cefalea"],
+"duracion_sintomas": "2 días",
+"alergias": "Ninguna",
+"medicamentos_actuales": "Ninguno",
+"antecedentes_personales": "Ansiedad",
+"antecedentes_familiares": "Ninguno",
+"signos_vitales": {
+"PA": "115/75",
+"FC": 78,
+"Temp": 36.7,
+"SpO2": 99
+},
+"habitos": "Alto nivel de estrés"
+},
+"ground_truth": {
+"diagnostico_presuntivo": "Cefalea tensional",
+"codigo_cie10": "G44.2",
+"prioridad": "5",
+"razonamiento": "Síntoma leve, crónico, con constantes estables y sin signos de bandera roja neurológica.",
+"especialidad_derivacion": "Medicina Interna"
+}
+},
+{
+"id_paciente": "4b6df5ea-a7f4-41e9-92db-ea4fb24e3c98",
+"input": {
+"motivo_consulta": "Sensación de que el corazón le late muy rápido, debilidad extrema, mareos y falta de aire.",
+"sintomas_presentes": ["Palpitaciones", "Mareos", "Disnea", "Fatiga"],
+"duracion_sintomas": "30 minutos",
+"alergias": "Ninguna",
+"medicamentos_actuales": "Amiodarona 200mg (abandono)",
+"antecedentes_personales": "Arritmias previas",
+"antecedentes_familiares": "Ninguno",
+"signos_vitales": {
+"PA": "85/55",
+"FC": 165,
+"Temp": 36.6,
+"SpO2": 93
+},
+"habitos": "Bebedor social"
+},
+"ground_truth": {
+"diagnostico_presuntivo": "Taquiarritmia inestable (ej. Fibrilación auricular rápida)",
+"codigo_cie10": "I48.9",
+"prioridad": "1",
+"razonamiento": "Arritmia severa con signos de descompensación hemodinámica (hipotensión severa, alteración de la perfusión). Requiere cardioversión inmediata.",
+"especialidad_derivacion": "Cardiología"
+}
+},
+{
+"id_paciente": "ad9f8dc3-c5a8-4db8-8dcb-c5ebde8cb2b4",
+"input": {
+"motivo_consulta": "Paciente presenta vómitos oscuros (como borra de café) y gran debilidad al ponerse de pie.",
+"sintomas_presentes": ["Vómitos", "Fatiga", "Mareos"],
+"duracion_sintomas": "4 horas",
+"alergias": "Ninguna",
+"medicamentos_actuales": "Ibuprofeno 800mg diario por dolores",
+"antecedentes_personales": "Consumo crónico de AINEs",
+"antecedentes_familiares": "Ninguno",
+"signos_vitales": {
+"PA": "95/60",
+"FC": 112,
+"Temp": 36.8,
+"SpO2": 97
+},
+"habitos": "Ninguno"
+},
+"ground_truth": {
+"diagnostico_presuntivo": "Hemorragia digestiva alta",
+"codigo_cie10": "K92.2",
+"prioridad": "2",
+"razonamiento": "Signos de sangrado activo con repercusión hemodinámica (hipotensión leve y taquicardia). Requiere reanimación de fluidos y endoscopia urgente.",
+"especialidad_derivacion": "Gastroenterología"
+}
+},
+{
+"id_paciente": "ef23b9d8-c8f3-4d2a-a9a7-97d8b5c9f5d1",
+"input": {
+"motivo_consulta": "Cansancio extremo al realizar actividades cotidianas, acompañado de latidos rápidos y palidez marcada.",
+"sintomas_presentes": ["Fatiga", "Palpitaciones", "Mareos"],
+"duracion_sintomas": "2 semanas",
+"alergias": "Ninguna",
+"medicamentos_actuales": "Sulfato ferroso (irregular)",
+"antecedentes_personales": "Anemia ferropénica en estudio",
+"antecedentes_familiares": "Ninguno",
+"signos_vitales": {
+"PA": "105/65",
+"FC": 105,
+"Temp": 36.9,
+"SpO2": 97
+},
+"habitos": "Dieta vegetariana estricta"
+},
+"ground_truth": {
+"diagnostico_presuntivo": "Anemia severa sintomática",
+"codigo_cie10": "D50.9",
+"prioridad": "3",
+"razonamiento": "Síndrome anémico sintomático con respuesta taquicárdica, aunque paciente se encuentra estable. Requiere evaluación analítica pronta.",
+"especialidad_derivacion": "Medicina Interna"
+}
+},
+{
+"id_paciente": "685c2d82-8bc1-4e78-bc5a-e374cd3e1457",
+"input": {
+"motivo_consulta": "Dolor de garganta intenso que dificulta tragar los alimentos, con picos febriles.",
+"sintomas_presentes": ["Disfagia", "Fiebre"],
+"duracion_sintomas": "2 días",
+"alergias": "Amoxicilina",
+"medicamentos_actuales": "Paracetamol",
+"antecedentes_personales": "Ninguno",
+"antecedentes_familiares": "Ninguno",
+"signos_vitales": {
+"PA": "115/75",
+"FC": 85,
+"Temp": 38.5,
+"SpO2": 98
+},
+"habitos": "No fumador"
+},
+"ground_truth": {
+"diagnostico_presuntivo": "Faringoamigdalitis aguda",
+"codigo_cie10": "J03.9",
+"prioridad": "4",
+"razonamiento": "Infección localizada con fiebre, constantes vitales conservadas. Solo requiere manejo sintomático y antibiótico ambulatorio.",
+"especialidad_derivacion": "Medicina Interna"
+}
+},
+{
+"id_paciente": "473c8801-62a2-47e0-9bc2-3c8cdfb3e0da",
+"input": {
+"motivo_consulta": "Hinchazón en ambas piernas al final del día. No presenta dificultad para respirar ni dolor torácico.",
+"sintomas_presentes": ["Edema"],
+"duracion_sintomas": "1 mes",
+"alergias": "Ninguna",
+"medicamentos_actuales": "Amlodipino 5mg",
+"antecedentes_personales": "Várices, HTA",
+"antecedentes_familiares": "Ninguno",
+"signos_vitales": {
+"PA": "125/80",
+"FC": 74,
+"Temp": 36.6,
+"SpO2": 98
+},
+"habitos": "Ninguno"
+},
+"ground_truth": {
+"diagnostico_presuntivo": "Edema de miembros inferiores (Insuficiencia venosa / Fármaco-inducido)",
+"codigo_cie10": "I87.2",
+"prioridad": "5",
+"razonamiento": "Cuadro crónico asintomático salvo la hinchazón. Signos vitales normales. No hay riesgo vital.",
+"especialidad_derivacion": "Medicina Interna"
+}
+},
+{
+"id_paciente": "e53bfcf7-dfad-42e5-a3d8-e7b8a7f45c22",
+"input": {
+"motivo_consulta": "Familiar trae a paciente por presentar alta fiebre, respuestas incoherentes y dificultad respiratoria progresiva.",
+"sintomas_presentes": ["Fiebre", "Confusión", "Disnea"],
+"duracion_sintomas": "3 días",
+"alergias": "Ninguna",
+"medicamentos_actuales": "Ninguno",
+"antecedentes_personales": "Infección respiratoria previa tratada inadecuadamente",
+"antecedentes_familiares": "Ninguno",
+"signos_vitales": {
+"PA": "80/50",
+"FC": 135,
+"Temp": 39.5,
+"SpO2": 89
+},
+"habitos": "No fumador"
+},
+"ground_truth": {
+"diagnostico_presuntivo": "Sepsis (Foco respiratorio)",
+"codigo_cie10": "A41.9",
+"prioridad": "1",
+"razonamiento": "Criterios de shock séptico: hipotensión profunda, alteración mental, fiebre alta, taquicardia severa e hipoxemia. Riesgo inminente de fallo orgánico múltiple.",
+"especialidad_derivacion": "Medicina Interna"
+}
+},
+{
+"id_paciente": "fba7bc5e-38cf-4813-89bd-a2e6f42a9b3a",
+"input": {
+"motivo_consulta": "Falta de aire intensa que empeora al acostarse, hinchazón de piernas y mucha debilidad.",
+"sintomas_presentes": ["Disnea", "Edema", "Fatiga"],
+"duracion_sintomas": "3 días",
+"alergias": "AINEs",
+"medicamentos_actuales": "Furosemida 40mg, Carvedilol 6.25mg",
+"antecedentes_personales": "Insuficiencia Cardíaca Congestiva",
+"antecedentes_familiares": "Ninguno",
+"signos_vitales": {
+"PA": "150/90",
+"FC": 108,
+"Temp": 36.8,
+"SpO2": 90
+},
+"habitos": "Ninguno"
+},
+"ground_truth": {
+"diagnostico_presuntivo": "Insuficiencia Cardíaca Aguda Descompensada",
+"codigo_cie10": "I50.9",
+"prioridad": "2",
+"razonamiento": "Signos de congestión pulmonar (disnea, ortopnea, desaturación a 90%) y sistémica (edema). Requiere intervención urgente con diuréticos EV y oxigenoterapia.",
+"especialidad_derivacion": "Cardiología"
+}
+},
+{
+"id_paciente": "ac27de6b-9c71-4775-8bd3-77deba6b9d62",
+"input": {
+"motivo_consulta": "Paciente traído posterior a convulsión tónico-clónica. Actualmente desorientado y refiere dolor de cabeza leve.",
+"sintomas_presentes": ["Confusión", "Cefalea"],
+"duracion_sintomas": "30 minutos",
+"alergias": "Ninguna",
+"medicamentos_actuales": "Fenitoína (omitió dosis)",
+"antecedentes_personales": "Epilepsia",
+"antecedentes_familiares": "Ninguno",
+"signos_vitales": {
+"PA": "135/85",
+"FC": 95,
+"Temp": 37.4,
+"SpO2": 96
+},
+"habitos": "Ninguno"
+},
+"ground_truth": {
+"diagnostico_presuntivo": "Crisis epiléptica (Estado post-ictal)",
+"codigo_cie10": "G40.9",
+"prioridad": "3",
+"razonamiento": "Episodio convulsivo resuelto, actualmente en periodo post-ictal recuperando conciencia. Constantes estables, requiere observación y ajuste farmacológico.",
+"especialidad_derivacion": "Neurología"
+}
+},
+{
+"id_paciente": "430f81d1-1377-4cfb-bbf0-bd3bb863f6ed",
+"input": {
+"motivo_consulta": "Dificultad para iniciar la micción, chorro urinario débil y goteo al finalizar.",
+"sintomas_presentes": ["Diuresis alterada"],
+"duracion_sintomas": "3 meses",
+"alergias": "Ninguna",
+"medicamentos_actuales": "Tamsulosina 0.4mg",
+"antecedentes_personales": "Hiperplasia Prostática Benigna",
+"antecedentes_familiares": "Ninguno",
+"signos_vitales": {
+"PA": "140/85",
+"FC": 78,
+"Temp": 36.8,
+"SpO2": 98
+},
+"habitos": "Sedentario"
+},
+"ground_truth": {
+"diagnostico_presuntivo": "Hiperplasia prostática benigna sintomática",
+"codigo_cie10": "N40.X",
+"prioridad": "4",
+"razonamiento": "Síntomas urinarios obstructivos crónicos, sin retención urinaria aguda ni signos de infección. Urgencia menor.",
+"especialidad_derivacion": "Urología"
+}
+},
+{
+"id_paciente": "e7ab7d14-3687-432a-bc91-2a4c8c0e271a",
+"input": {
+"motivo_consulta": "Sensación de pesadez y náuseas constantes tras la ingesta de alimentos.",
+"sintomas_presentes": ["Náuseas"],
+"duracion_sintomas": "1 semana",
+"alergias": "Ninguna",
+"medicamentos_actuales": "Omeprazol 20mg a veces",
+"antecedentes_personales": "Gastritis",
+"antecedentes_familiares": "Ninguno",
+"signos_vitales": {
+"PA": "110/70",
+"FC": 74,
+"Temp": 36.5,
+"SpO2": 99
+},
+"habitos": "Fumador ocasional, ingesta de café alta"
+},
+"ground_truth": {
+"diagnostico_presuntivo": "Síndrome dispéptico",
+"codigo_cie10": "K30.X",
+"prioridad": "5",
+"razonamiento": "Síntomas digestivos leves, signos vitales normales y ausencia de banderas rojas. Consulta diferible.",
+"especialidad_derivacion": "Gastroenterología"
+}
+},
+{
+"id_paciente": "f5c71a39-bd7b-40aa-a035-77de69e5d7a8",
+"input": {
+"motivo_consulta": "Accidente de tránsito a alta velocidad. Paciente confuso, pálido, quejándose de dolor severo en el abdomen.",
+"sintomas_presentes": ["Dolor abdominal", "Confusión"],
+"duracion_sintomas": "20 minutos",
+"alergias": "Desconocido",
+"medicamentos_actuales": "Desconocido",
+"antecedentes_personales": "Desconocido",
+"antecedentes_familiares": "Desconocido",
+"signos_vitales": {
+"PA": "70/40",
+"FC": 145,
+"Temp": 35.8,
+"SpO2": 92
+},
+"habitos": "Desconocido"
+},
+"ground_truth": {
+"diagnostico_presuntivo": "Politraumatismo / Shock hemorrágico",
+"codigo_cie10": "T07.X",
+"prioridad": "1",
+"razonamiento": "Trauma de alta energía con inestabilidad hemodinámica profunda (shock). Reanimación y cirugía inmediata requerida.",
+"especialidad_derivacion": "Cirugía General"
+}
+},
+{
+"id_paciente": "d3587b40-6dcb-49c0-9d04-5f5c8b5e9f8f",
+"input": {
+"motivo_consulta": "Paciente refiere no orinar desde hace un día, náuseas e hinchazón generalizada.",
+"sintomas_presentes": ["Diuresis alterada", "Edema", "Náuseas"],
+"duracion_sintomas": "24 horas",
+"alergias": "Ninguna",
+"medicamentos_actuales": "Captopril 25mg, Ibuprofeno frecuente",
+"antecedentes_personales": "HTA, DM2",
+"antecedentes_familiares": "Ninguno",
+"signos_vitales": {
+"PA": "160/95",
+"FC": 90,
+"Temp": 37.0,
+"SpO2": 96
+},
+"habitos": "Sedentario"
+},
+"ground_truth": {
+"diagnostico_presuntivo": "Lesión Renal Aguda",
+"codigo_cie10": "N17.9",
+"prioridad": "2",
+"razonamiento": "Anuria instaurada abruptamente con hipertensión y signos urémicos iniciales. Riesgo de alteraciones electrolíticas fatales. Evaluación urgente.",
+"especialidad_derivacion": "Nefrología"
+}
+},
+{
+"id_paciente": "f58f4c2c-cb0f-48d6-9426-30c6aeb851cf",
+"input": {
+"motivo_consulta": "Tos persistente con flema y picos febriles aislados. Sin dificultad para respirar en reposo.",
+"sintomas_presentes": ["Tos", "Fiebre"],
+"duracion_sintomas": "5 días",
+"alergias": "Ninguna",
+"medicamentos_actuales": "Jarabe para la tos de venta libre",
+"antecedentes_personales": "Ninguno",
+"antecedentes_familiares": "Ninguno",
+"signos_vitales": {
+"PA": "120/80",
+"FC": 88,
+"Temp": 38.0,
+"SpO2": 96
+},
+"habitos": "Ex fumador"
+},
+"ground_truth": {
+"diagnostico_presuntivo": "Bronquitis aguda",
+"codigo_cie10": "J20.9",
+"prioridad": "3",
+"razonamiento": "Cuadro respiratorio infeccioso que genera desconcierto por fiebre y tos, pero constantes vitales seguras sin compromiso de oxigenación. Urgencia habitual.",
+"especialidad_derivacion": "Neumología"
+}
+},
+{
+"id_paciente": "e7b0d3e5-8ab4-4f06-89d8-912f2c8d23d8",
+"input": {
+"motivo_consulta": "Nota un bulto en el abdomen al toser que le causa dolor leve. El bulto se reduce al acostarse.",
+"sintomas_presentes": ["Dolor abdominal"],
+"duracion_sintomas": "1 mes",
+"alergias": "Ninguna",
+"medicamentos_actuales": "Ninguno",
+"antecedentes_personales": "Tos crónica",
+"antecedentes_familiares": "Ninguno",
+"signos_vitales": {
+"PA": "130/80",
+"FC": 75,
+"Temp": 36.9,
+"SpO2": 99
+},
+"habitos": "Fumador activo"
+},
+"ground_truth": {
+"diagnostico_presuntivo": "Hernia abdominal no complicada",
+"codigo_cie10": "K43.9",
+"prioridad": "4",
+"razonamiento": "Dolor abdominal leve por defecto anatómico no estrangulado (reducible). No compromete vida, atención diferible para programación.",
+"especialidad_derivacion": "Cirugía General"
+}
+},
+{
+"id_paciente": "416c802e-c3b8-4c31-97b4-3a95c8cf32d2",
+"input": {
+"motivo_consulta": "Baja de peso de 10 kg en dos meses sin dieta, asociado a latidos cardíacos acelerados en reposo y calor constante.",
+"sintomas_presentes": ["Pérdida de peso", "Palpitaciones", "Sudoración nocturna"],
+"duracion_sintomas": "2 meses",
+"alergias": "Ninguna",
+"medicamentos_actuales": "Ninguno",
+"antecedentes_personales": "Ninguno",
+"antecedentes_familiares": "Tía con hipertiroidismo",
+"signos_vitales": {
+"PA": "130/80",
+"FC": 110,
+"Temp": 37.1,
+"SpO2": 98
+},
+"habitos": "Ninguno"
+},
+"ground_truth": {
+"diagnostico_presuntivo": "Hipertiroidismo",
+"codigo_cie10": "E05.9",
+"prioridad": "5",
+"razonamiento": "Síntomas crónicos sugestivos de alteración endocrina sin crisis tirotóxica. Debe estudiarse de manera ambulatoria.",
+"especialidad_derivacion": "Endocrinología"
+}
+}
+]

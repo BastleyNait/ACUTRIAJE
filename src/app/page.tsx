@@ -15,14 +15,56 @@ import {
   TrendingUp,
   AlertTriangle,
   Zap,
+  Wifi,
+  WifiOff,
 } from 'lucide-react';
 import { StatCard, StatusBadge, SectionHeader } from '@/components/ui/UIComponents';
 import { MOCK_CONSULTATIONS, getStatusBadgeClass, getStatusLabel, formatDate } from '@/lib/mockData';
+
+interface AIStatusData {
+  status: 'online' | 'offline';
+  model: string;
+  modelFullName: string | null;
+  details: string;
+  meta: {
+    size: string;
+    quantization: string;
+    family: string;
+  } | null;
+}
 
 export default function DashboardPage() {
   const heroRef = useRef<HTMLDivElement>(null);
   const statsRef = useRef<HTMLDivElement>(null);
   const [consultations, setConsultations] = useState<any[]>([]);
+  const [aiStatus, setAiStatus] = useState<AIStatusData>({
+    status: 'offline',
+    model: 'Cargando...',
+    modelFullName: null,
+    details: 'Verificando conexión...',
+    meta: null,
+  });
+
+  // Fetch AI status from /api/status
+  useEffect(() => {
+    const checkStatus = async () => {
+      try {
+        const res = await fetch('/api/status');
+        if (res.ok) {
+          const data: AIStatusData = await res.json();
+          setAiStatus(data);
+        } else {
+          setAiStatus({ status: 'offline', model: 'Simulación Médica', modelFullName: null, details: 'Usando IA Simulada', meta: null });
+        }
+      } catch {
+        setAiStatus({ status: 'offline', model: 'Simulación Médica', modelFullName: null, details: 'Usando IA Simulada', meta: null });
+      }
+    };
+
+    checkStatus();
+    const interval = setInterval(checkStatus, 15000);
+    return () => clearInterval(interval);
+  }, []);
 
   useEffect(() => {
     if (typeof window !== 'undefined') {
@@ -79,6 +121,8 @@ export default function DashboardPage() {
     return () => ctx.revert();
   }, []);
 
+  const isOnline = aiStatus.status === 'online';
+
   return (
     <div className="page-wrapper">
       <div className="container">
@@ -87,7 +131,7 @@ export default function DashboardPage() {
         <div ref={heroRef} style={{ marginBottom: 48, paddingTop: 8 }}>
           <div className="hero-badge badge badge-cyan" style={{ marginBottom: 16 }}>
             <Brain size={12} />
-            Sistema Médico IA · MedGemma 1.5 4b
+            Sistema Médico IA · {aiStatus.model}
           </div>
           <h1 className="hero-title" style={{ fontSize: 'clamp(28px, 5vw, 44px)', fontWeight: 700, letterSpacing: '-0.04em', marginBottom: 12, lineHeight: 1.1 }}>
             Diagnóstico asistido por{' '}
@@ -131,7 +175,7 @@ export default function DashboardPage() {
           <StatCard
             value={87}
             label="Precisión Diagnóstica"
-            sublabel="MedGemma 1.5 4b"
+            sublabel={aiStatus.model}
             icon={<TrendingUp size={18} />}
             trend={{ value: '3%', positive: true }}
             accentColor="var(--success-500)"
@@ -273,14 +317,16 @@ export default function DashboardPage() {
               </div>
             </div>
 
-            {/* AI Status Card */}
+            {/* AI Status Card — LIVE from /api/status */}
             <div className="glass-card" style={{ padding: 20 }}>
               <div style={{ display: 'flex', alignItems: 'center', gap: 10, marginBottom: 16 }}>
                 <div style={{
                   width: 36,
                   height: 36,
                   borderRadius: 10,
-                  background: 'linear-gradient(135deg, var(--cyan-500), #0099cc)',
+                  background: isOnline
+                    ? 'linear-gradient(135deg, var(--cyan-500), #0099cc)'
+                    : 'linear-gradient(135deg, var(--warning-500), #cc6600)',
                   display: 'flex',
                   alignItems: 'center',
                   justifyContent: 'center',
@@ -288,17 +334,73 @@ export default function DashboardPage() {
                 }}>
                   <Brain size={18} />
                 </div>
-                <div>
-                  <div style={{ fontSize: 14, fontWeight: 600, color: 'var(--white-100)' }}>MedGemma 1.5 4b</div>
-                  <div style={{ fontSize: 12, color: 'var(--success-500)', fontFamily: 'var(--font-mono)' }}>● Online · 142ms latencia</div>
+                <div style={{ flex: 1 }}>
+                  <div style={{ fontSize: 14, fontWeight: 600, color: 'var(--white-100)' }}>{aiStatus.model}</div>
+                  <div style={{
+                    fontSize: 12,
+                    color: isOnline ? 'var(--success-500)' : 'var(--warning-500)',
+                    fontFamily: 'var(--font-mono)',
+                    display: 'flex',
+                    alignItems: 'center',
+                    gap: 4,
+                  }}>
+                    {isOnline ? <Wifi size={11} /> : <WifiOff size={11} />}
+                    {isOnline ? '● Online' : '○ Offline'} · {aiStatus.details}
+                  </div>
                 </div>
               </div>
 
+              {/* Model metadata when online */}
+              {isOnline && aiStatus.meta && (
+                <div style={{
+                  display: 'grid',
+                  gridTemplateColumns: '1fr 1fr 1fr',
+                  gap: 8,
+                  marginBottom: 16,
+                }}>
+                  {[
+                    { label: 'Parámetros', value: aiStatus.meta.size },
+                    { label: 'Cuantización', value: aiStatus.meta.quantization },
+                    { label: 'Familia', value: aiStatus.meta.family },
+                  ].map(({ label, value }) => (
+                    <div key={label} style={{
+                      padding: '8px 10px',
+                      borderRadius: 8,
+                      background: 'var(--glass-bg)',
+                      border: '1px solid var(--glass-border)',
+                      textAlign: 'center',
+                    }}>
+                      <div style={{ fontSize: 10, color: 'var(--white-500)', marginBottom: 2 }}>{label}</div>
+                      <div style={{ fontSize: 13, fontWeight: 600, color: 'var(--cyan-400)', fontFamily: 'var(--font-mono)' }}>{value}</div>
+                    </div>
+                  ))}
+                </div>
+              )}
+
+              {/* Offline warning */}
+              {!isOnline && (
+                <div style={{
+                  padding: '10px 14px',
+                  borderRadius: 10,
+                  background: 'rgba(245,158,11,0.08)',
+                  border: '1px solid rgba(245,158,11,0.2)',
+                  marginBottom: 16,
+                  display: 'flex',
+                  alignItems: 'center',
+                  gap: 8,
+                }}>
+                  <AlertTriangle size={14} style={{ color: 'var(--warning-500)', flexShrink: 0 }} />
+                  <span style={{ fontSize: 12, color: 'var(--warning-500)', lineHeight: 1.4 }}>
+                    Ollama no detectado. Los análisis usarán el modo simulación inteligente.
+                  </span>
+                </div>
+              )}
+
               <div style={{ display: 'flex', flexDirection: 'column', gap: 10 }}>
                 {[
-                  { label: 'Análisis de imagen', value: 94 },
-                  { label: 'Diagnóstico diferencial', value: 87 },
-                  { label: 'Sugerencia de derivación', value: 91 },
+                  { label: 'Análisis de imagen', value: isOnline ? 94 : 60 },
+                  { label: 'Diagnóstico diferencial', value: isOnline ? 87 : 55 },
+                  { label: 'Sugerencia de derivación', value: isOnline ? 91 : 50 },
                 ].map(({ label, value }) => (
                   <div key={label}>
                     <div style={{ display: 'flex', justifyContent: 'space-between', fontSize: 12, marginBottom: 5 }}>
@@ -308,7 +410,7 @@ export default function DashboardPage() {
                     <div className="progress-track">
                       <div
                         className="progress-fill"
-                        style={{ width: `${value}%` }}
+                        style={{ width: `${value}%`, transition: 'width 0.6s ease' }}
                       />
                     </div>
                   </div>
@@ -317,8 +419,10 @@ export default function DashboardPage() {
 
               <div style={{ marginTop: 16, paddingTop: 16, borderTop: '1px solid var(--glass-border)' }}>
                 <div style={{ display: 'flex', alignItems: 'center', gap: 6, fontSize: 12, color: 'var(--white-500)' }}>
-                  <Zap size={13} style={{ color: 'var(--cyan-500)' }} />
-                  Modelo optimizado para diagnóstico médico multimodal
+                  <Zap size={13} style={{ color: isOnline ? 'var(--cyan-500)' : 'var(--warning-500)' }} />
+                  {isOnline
+                    ? 'Modelo optimizado para diagnóstico médico multimodal'
+                    : 'Ejecute Ollama para activar análisis con IA real'}
                 </div>
               </div>
             </div>

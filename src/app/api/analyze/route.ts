@@ -1,8 +1,8 @@
 import { NextResponse } from 'next/server';
 import { DiagnosisResult, ReferralRecommendation, RiskAssessment, DifferentialDiagnosis, Specialty, RiskLevel } from '@/lib/types';
 
-const OLLAMA_URL = 'http://localhost:11434';
-const MODEL_NAME = 'MedAIBase/MedGemma1.5:4b';
+const OLLAMA_URL = 'http://127.0.0.1:11434';
+const MODEL_NAME = 'dcarrascosa/medgemma-1.5-4b-it:Q8_0';
 
 // Helper to generate a smart mock diagnosis in case Ollama is not running or fails
 function generateSmartMock(patientData: any, clinicalData: any, imagesData: any[]): DiagnosisResult {
@@ -318,16 +318,19 @@ Analiza este caso y devuélveme el JSON de diagnóstico.`;
     // Attempt to call local Ollama instance
     try {
       const controller = new AbortController();
-      const timeoutId = setTimeout(() => controller.abort(), 20000); // 20s timeout
+      const timeoutId = setTimeout(() => controller.abort(), 90000); // 90s timeout — Q8_0 4B models can be slow on CPU
 
-      const response = await fetch(`${OLLAMA_URL}/api/generate`, {
+      const response = await fetch(`${OLLAMA_URL}/api/chat`, {
         method: 'POST',
         headers: {
           'Content-Type': 'application/json',
         },
         body: JSON.stringify({
           model: MODEL_NAME,
-          prompt: `${systemPrompt}\n\n[CASO CLÍNICO DEL PACIENTE]\n${userPrompt}`,
+          messages: [
+            { role: 'system', content: systemPrompt },
+            { role: 'user', content: `[CASO CLÍNICO DEL PACIENTE]\n${userPrompt}` }
+          ],
           stream: false,
           format: 'json',
           options: {
@@ -345,7 +348,11 @@ Analiza este caso y devuélveme el JSON de diagnóstico.`;
       }
 
       const ollamaData = await response.json();
-      const rawJsonString = ollamaData.response;
+      // /api/chat returns { message: { role, content } } instead of { response }
+      let rawJsonString = ollamaData.message?.content || ollamaData.response || '';
+
+      // Strip markdown code fences if the model wraps JSON in ```json ... ```
+      rawJsonString = rawJsonString.replace(/^```(?:json)?\s*\n?/i, '').replace(/\n?```\s*$/i, '').trim();
 
       // Parse the JSON returned by the model
       try {

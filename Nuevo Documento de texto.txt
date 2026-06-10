@@ -1,0 +1,680 @@
+
+Algoritmo de Firma Digital (DSA): Análisis Exhaustivo, Fundamentos Matemáticos y Evolución de Seguridad
+El siguiente es un resumen del documento "Algoritmo de Firma Digital (DSA)" y sus secciones principales:
+
+El documento es un informe de investigación formativa sobre el Algoritmo de Firma Digital (DSA). Su tesis principal es que DSA fue un hito histórico fundamental en el establecimiento de estándares de firma digital asimétrica, ofreciendo un método dedicado de autenticación e integridad basado en la dificultad matemática del problema del logaritmo discreto en campos finitos. Sin embargo, su extrema sensibilidad ante fallas de aleatoriedad en su implementación y las rigideces estructurales asociadas a sus tamaños de clave han decretado su obsolescencia frente a esquemas modernos basados en curvas elípticas.   
+
+La seguridad de DSA se fundamenta en la intratabilidad del Problema del Logaritmo Discreto (DLP) en campos finitos de orden primo. A diferencia de RSA, que basa su fortaleza en la factorización de enteros y es de carácter multipropósito, DSA fue diseñado de forma exclusiva para la autenticación y el no repudio, impidiendo el cifrado de datos por diseño político y normativo. Mientras que un tamaño de clave clásico de 1024 bits proporcionaba una seguridad de apenas 80 bits, el incremento de la capacidad de cómputo y las exigencias internacionales de seguridad forzaron la transición hacia claves de 2048 y 3072 bits, lo que resultó en un consumo de recursos computacionales sustancialmente mayor, menor velocidad de procesamiento y un aumento en el tamaño de las firmas en comparación con alternativas modernas como ECDSA o EdDSA.   
+
+El informe detalla los parámetros de dominio globales (p,q,g) y el procedimiento matemático riguroso para la generación de claves, la firma digital y su verificación. Explica de forma analítica vulnerabilidades críticas como la predictibilidad y la reutilización de la clave efímera (k), examina soluciones de diseño como el determinismo de la norma RFC 6979, y expone su declive definitivo en protocolos como SSH y TLS, consolidando su prohibición en el estándar federal FIPS 186-5 de 2023.   
+
+Secciones del Documento
+
+El informe está organizado en las siguientes secciones principales:
+
+Introducción: Presenta el Algoritmo de Firma Digital (DSA) como un estándar de firma exclusivo que complementa históricamente a RSA, destacando su rol específico en la autenticación e integridad.
+
+¿Qué es el Algoritmo de Firma Digital (DSA)?: Define el algoritmo, sus propósitos fundamentales de no repudio y seguridad asimétrica, y su diferencia estructural respecto a los sistemas de cifrado.
+
+Historia y Origen de DSA: Traza la evolución de DSA desde su diseño conjunto por la NSA y el NIST en 1991, su adopción en FIPS 186, hasta su deprecación total en el estándar FIPS 186-5 en 2023.
+
+Tipo de algoritmo: Clasifica a DSA como un criptosistema de clave pública (asimétrico), detallando la relación exponencial entre la clave privada secreta (x) y la clave pública (y).
+
+Funcionamiento General: Describe a nivel conceptual las fases operativas del sistema: generación de parámetros de dominio, creación de claves, firma de mensajes y verificación.
+
+Parámetros de Dominio: Proporciona la definición matemática rigurosa de los elementos (p,q,g) que estructuran el grupo cíclico utilizado para las operaciones aritméticas.
+
+Operaciones Matemáticas: Detalla paso a paso las fórmulas algebraicas para la generación de la firma (r,s) y las ecuaciones de verificación utilizadas para reconstruir el valor de control.
+
+Base Matemática de la Seguridad: Expone cómo la seguridad de DSA reside en la asimetría de costes del Problema del Logaritmo Discreto (DLP) en campos finitos de orden primo.
+
+Aplicaciones de DSA: Analiza los entornos de red donde DSA tuvo un rol importante, incluyendo protocolos como SSH, OpenPGP, TLS/SSL y mecanismos de firma de código.
+
+Ventajas y Desventajas: Resume las fortalezas de DSA (firmas compactas y rapidez de firmado) frente a sus debilidades críticas (extrema sensibilidad al nonce, lentitud de verificación y vulnerabilidad cuántica).
+
+Comparación entre DSA y RSA: Presenta una tabla comparativa sobre aspectos como fundamento matemático, tamaño de clave, velocidad de procesamiento, vulnerabilidad a fallos de entropía y consumo energético.
+
+Caso Práctico: Desarrolla un ejemplo numérico paso a paso utilizando parámetros pequeños de grupo para ilustrar el intercambio matemático de claves, la firma de un hash y su validación.
+
+Conclusiones: Reitera los puntos clave sobre la relevancia histórica de DSA, las lecciones sobre la gestión de aleatoriedad en criptografía y la necesaria transición hacia algoritmos elípticos y post-cuánticos.
+
+1. Introducción
+El auge de la criptografía de clave pública en la década de 1970 revolucionó la forma en que los sistemas informáticos gestionan la confianza, permitiendo por primera vez la comunicación segura sin necesidad de un canal previo para el intercambio de secretos. En este contexto de innovación, el Instituto Nacional de Estándares y Tecnología (NIST) propuso en 1991 el Algoritmo de Firma Digital (DSA) para su inclusión en el Estándar de Firma Digital (DSS). Diseñado en estrecha colaboración con la Agencia de Seguridad Nacional (NSA), DSA emergió como una respuesta estatal orientada a establecer una alternativa estandarizada, libre de regalías y de uso público frente al algoritmo comercial RSA, el cual se encontraba bajo el amparo de patentes restrictivas en aquel período.   
+
+A diferencia de RSA, concebido como un esquema criptográfico general de cifrado y firma, el diseño de DSA se limitó estrictamente a las funciones de firma digital, omitiendo intencionadamente cualquier capacidad de cifrado de datos. Esta decisión respondió tanto a limitaciones técnicas como a regulaciones políticas de exportación de armamento criptográfico vigentes en Estados Unidos, asegurando que el estándar pudiera distribuirse globalmente para fines de autenticación de mensajes sin debilitar las capacidades de interceptación e inteligencia de las agencias de seguridad estatales.   
+
+2. ¿Qué es el Algoritmo de Firma Digital (DSA)?
+El Algoritmo de Firma Digital (DSA) es un estándar criptográfico asimétrico diseñado exclusivamente para autenticar la identidad del remitente de un mensaje y garantizar la integridad absoluta de los datos transmitidos. Su función principal es asegurar el no repudio: una vez que una entidad genera una firma digital válida empleando su clave privada, no puede negar la autoría del mensaje, dado que la firma está matemáticamente vinculada tanto al contenido del documento como a la identidad secreta del firmante.   
+
+A diferencia de los criptosistemas de cifrado, que ocultan la información a ojos de terceros mediante transformaciones reversibles del texto plano, DSA no oculta el contenido del mensaje. En su lugar, el mensaje viaja en texto claro acompañado de un apéndice matemático compuesto por dos enteros representados como la tupla (r,s). El receptor utiliza la clave pública del remitente para realizar una serie de operaciones modulares que validan que el mensaje no ha sufrido modificaciones accidentales o maliciosas desde el instante de su firma. Cualquier alteración en el cuerpo del mensaje altera irreversiblemente el resumen hash de este, provocando que la verificación matemática falle y alertando al destinatario sobre la pérdida de integridad.   
+
+3. Historia y Origen de DSA
+La trayectoria histórica de DSA se entrelaza de manera íntima con las diversas revisiones de la publicación FIPS 186 de la administración federal de los Estados Unidos. Desde su concepción original en 1991 y su posterior publicación formal en 1994, el algoritmo ha experimentado modificaciones sustanciales para adaptarse a las capacidades de cómputo crecientes de los atacantes y a los avances en el campo de la criptoanálisis.   
+
+La evolución normativa de DSA a lo largo de las décadas se estructuró a través de los siguientes hitos de estandarización:
+
+Estándar	Año de Publicación	Modificaciones y Relevancia Tecnológica
+FIPS 186	1994	
+Publicación inicial del Estándar de Firma Digital (DSS) que establece DSA como el único algoritmo de firma digital aprobado para uso gubernamental.
+
+FIPS 186-1	1998	
+Primera revisión formal. Incorpora la aprobación para el uso del algoritmo RSA bajo el estándar ANSI X9.31, ampliando el catálogo criptográfico oficial.
+
+FIPS 186-2	2000	
+Introducción de la Criptografía de Curva Elíptica a través de la estandarización del algoritmo ECDSA, recomendando curvas específicas en un apéndice técnico.
+
+FIPS 186-3	2009	
+Incremento drástico en las longitudes de clave permitidas para DSA para hacer frente al avance tecnológico. Reemplaza los generadores aleatorios antiguos por los estándares de la SP 800-90.
+
+FIPS 186-4	2013	
+Reducción de restricciones en la generación de semillas y alineación con los estándares comerciales PKCS #1 para el uso del algoritmo RSA.
+
+FIPS 186-5	2023	
+Prohibición formal de DSA para la generación de nuevas firmas digitales. Se retiene únicamente para propósitos de verificación de registros históricos.
+
+  
+La exclusión definitiva de DSA en FIPS 186-5 en febrero de 2023 obedeció a consideraciones académicas y de la industria de la seguridad de la información. Las evaluaciones técnicas evidenciaron que la gran mayoría de las implementaciones comerciales de DSA eran susceptibles a ataques catastróficos de recuperación de claves debido a generadores de números aleatorios defectuosos y a la imposibilidad práctica de auditar la correcta generación de sus parámetros de dominio globales. El estándar recomienda la transición definitiva hacia EdDSA o algoritmos post-cuánticos.   
+
+4. Tipo de Algoritmo
+DSA se clasifica dentro de la categoría de algoritmos de criptografía de clave pública o criptografía asimétrica. La arquitectura operativa del sistema se basa en la asimetría fundamental entre dos entidades matemáticas que se deducen a partir de parámetros globales comunes del sistema:   
+
+La Clave Privada (x): Consiste en un valor entero estrictamente confidencial seleccionado de manera aleatoria dentro del rango [1,q−1], donde q es un primo de tamaño intermedio. Esta clave se emplea exclusivamente para calcular el componente s de la firma digital.   
+
+La Clave Pública (y): Es un elemento del grupo multiplicativo modular que se obtiene a partir de la clave privada mediante la relación exponencial:
+
+y=g 
+x
+ (modp)
+
+Donde p es el módulo primo grande y g es el generador del grupo. Esta clave puede distribuirse libremente por canales inseguros para la verificación.   
+
+La relación matemática que vincula a ambas claves impide de manera absoluta calcular el valor de x a partir de la observación de y, g y p, asumiendo la fortaleza teórica del Problema del Logaritmo Discreto.   
+
+5. Funcionamiento General
+El funcionamiento de DSA se divide en cuatro fases perfectamente delimitadas que garantizan la integridad del flujo criptográfico global :   
+
+Fase de Generación de Parámetros de Dominio: En esta etapa se seleccionan y validan los parámetros globales que definirán el entorno algebraico donde operará el sistema. Estos parámetros, compuestos por la tupla de enteros (p,q,g), son comunes para todos los usuarios de una red y pueden hacerse públicos sin comprometer la seguridad.   
+
+Fase de Generación de Claves: Cada usuario de forma individual utiliza los parámetros de dominio para seleccionar una clave privada x y derivar su clave pública y. La clave pública es distribuida a los verificadores por medios públicos, mientras que la clave privada se almacena en contenedores seguros.   
+
+Fase de Creación de Firma: Para firmar un documento, el emisor calcula el hash del mensaje y genera una clave efímera, única y secreta, denominada nonce (k). Mediante operaciones aritméticas modulares que combinan la clave privada x, el nonce k y el valor hash, se obtienen los enteros r y s, los cuales son empaquetados junto al mensaje para su transmisión.   
+
+Fase de Verificación de Firma: El receptor recibe el mensaje y la firma (r,s). Al aplicar las ecuaciones de validación modular sobre el hash del mensaje y la clave pública del emisor, se computa un valor de control v. Si v coincide de forma exacta con r, la firma es aceptada como legítima.   
+
+6. Parámetros de Dominio
+La robustez de DSA reside en la correcta selección matemática de sus tres parámetros de dominio principales (p,q,g) :   
+
+El Módulo Primo (p): Es un número primo cuya longitud de bits se representa como L. En los inicios del estándar, el tamaño de p oscilaba entre 512 y 1024 bits en incrementos de 64 bits. En revisiones posteriores como FIPS 186-3 y FIPS 186-4, las longitudes autorizadas se elevaron a 2048 o 3072 bits para contrarrestar el aumento del poder de cómputo.   
+
+El Divisor Primo (q): Es un factor primo de (p−1) de longitud N bits. Su tamaño está estrechamente vinculado a la salida de las funciones hash utilizadas para resumir los mensajes. Los tamaños estándares autorizados por el NIST para la pareja (L,N) son:   
+
+(1024,160) bits (asociado históricamente a SHA-1).   
+
+(2048,224) o (2048,256) bits (asociado a SHA-224 o SHA-256).   
+
+(3072,256) bits (asociado a SHA-256).   
+
+El Generador (g): Es un entero cuyo orden multiplicativo módulo p es exactamente q, lo que significa que genera un subgrupo de orden q dentro del grupo cíclico multiplicativo de enteros módulo p. Se calcula mediante la expresión:
+  
+
+g=h 
+(p−1)/q
+ (modp)
+
+Donde h es cualquier entero que satisfaga la condición 1<h<p−1 de modo que se obtenga un resultado para el generador que cumpla g>1.   
+
+7. Operaciones Matemáticas
+La rigurosidad algebraica de DSA se articula a través de tres procedimientos matemáticos ejecutados de manera secuencial por el emisor y el receptor :   
+
+Generación de Claves
+Cada usuario realiza los siguientes cálculos de forma local:
+
+Selecciona de manera uniforme un entero aleatorio x que sirva como clave privada:
+
+x∈[1,q−1]
+Computa la clave pública y mediante exponenciación modular:
+
+y=g 
+x
+ (modp)
+Generación de Firma Digital
+Para firmar un mensaje M, el emisor ejecuta los siguientes pasos:
+
+Genera un nonce aleatorio k que actúa como clave secreta efímera por mensaje:
+
+k∈[1,q−1]
+Calcula el primer componente de la firma, r, el cual es independiente del contenido del mensaje:
+
+r=(g 
+k
+ (modp))(modq)
+
+Si se obtiene un valor r=0, se debe seleccionar un nuevo valor de k y repetir la operación.   
+
+Calcula el hash del mensaje H(M) utilizando un algoritmo seguro y lo interpreta como un entero en el rango 0≤H(M)<q.   
+
+Calcula el segundo componente de la firma, s:
+
+s=k 
+−1
+ (H(M)+x⋅r)(modq)
+
+Donde k 
+−1
+  es el inverso multiplicativo de k módulo q, calculado típicamente mediante el Algoritmo de Euclides Extendido. Si se obtiene un valor s=0, se aborta el procedimiento, se genera una nueva k y se repite todo el proceso de firma.   
+
+La firma final transmitida es la pareja de enteros (r,s).   
+
+Verificación de Firma Digital
+El receptor, tras recibir el mensaje M 
+′
+  y la firma (r 
+′
+ ,s 
+′
+ ), procede a realizar la validación matemática:
+
+Verifica que r 
+′
+  y s 
+′
+  cumplan estrictamente las condiciones de rango:
+
+0<r 
+′
+ <qy0<s 
+′
+ <q
+
+Si alguno de los valores viola este rango, la firma es declarada inmediatamente inválida.   
+
+Calcula el inverso modular de s 
+′
+  módulo q:
+
+w=(s 
+′
+ ) 
+−1
+ (modq)
+Calcula los coeficientes exponenciales auxiliares u 
+1
+​
+  y u 
+2
+​
+ :
+
+u 
+1
+​
+ =(H(M 
+′
+ )⋅w)(modq)yu 
+2
+​
+ =(r 
+′
+ ⋅w)(modq)
+Calcula el componente de validación v:
+
+v=((g 
+u 
+1
+​
+ 
+ ⋅y 
+u 
+2
+​
+ 
+ )(modp))(modq)
+Se acepta la firma como auténtica si y solo si se verifica la igualdad:
+
+v==r 
+′
+ 
+Descripción: Flujo operativo de DSA que ilustra la derivación del hash del mensaje, la interacción de la clave privada con el nonce aleatorio para generar la firma (r, s), y la combinación exponencial de la clave pública con la firma recibida para validar el origen.
+Fuente de imagen recomendada: Wikimedia Commons - Archivo "Digital Signature diagram.svg"
+Enlace de acceso directo: https://commons.wikimedia.org/wiki/File:Digital_Signature_diagram.svg
+Términos de búsqueda alternativa en internet: "Digital Signature flowchart NIST DSA"
+
+Demostración Matemática de Consistencia
+Para probar algebraicamente por qué un mensaje legítimo y no alterado siempre satisfará la igualdad v==r, se parte de la definición de la firma s bajo el módulo primo q :
+  
+
+s≡k 
+−1
+ (H(M)+x⋅r)(modq)
+Multiplicando la ecuación por w≡s 
+−1
+  y por k módulo q, se obtiene la equivalencia:
+
+k≡w(H(M)+x⋅r)(modq)
+Sustituyendo los términos por las definiciones de u 
+1
+​
+  y u 
+2
+​
+ :
+
+k≡H(M)w+x⋅r⋅w≡u 
+1
+​
+ +x⋅u 
+2
+​
+ (modq)
+Utilizando el teorema de Euler y las propiedades algebraicas de los grupos cíclicos multiplicativos donde el orden del generador g es exactamente q, podemos elevar el generador g al exponente k módulo p manteniendo la congruencia del exponente módulo q :
+  
+
+g 
+k
+ ≡g 
+u 
+1
+​
+ +x⋅u 
+2
+​
+ 
+ ≡g 
+u 
+1
+​
+ 
+ ⋅(g 
+x
+ ) 
+u 
+2
+​
+ 
+ (modp)
+Dado que la clave pública se define como y≡g 
+x
+ (modp), la expresión exponencial se reduce a:
+
+g 
+k
+ ≡g 
+u 
+1
+​
+ 
+ ⋅y 
+u 
+2
+​
+ 
+ (modp)
+Al aplicar la reducción modular final módulo q a ambos lados de la ecuación, se completa la demostración matemática, evidenciando la equivalencia absoluta entre el valor calculado v y el componente de la firma recibido r :
+  
+
+v=(g 
+u 
+1
+​
+ 
+ ⋅y 
+u 
+2
+​
+ 
+ (modp))(modq)=(g 
+k
+ (modp))(modq)=r
+8. Base Matemática de la Seguridad
+La seguridad de DSA no reside en la oscuridad de su funcionamiento, sino en la asimetría de coste computacional del Problema del Logaritmo Discreto (DLP) en grupos cíclicos de campos finitos. En la aritmética modular, dada una base g y un módulo primo p, la operación de elevar la base a un exponente x cualquiera es una tarea computacionalmente muy eficiente que puede resolverse en tiempo logarítmico empleando el algoritmo de exponenciación binaria. Sin embargo, el problema inverso consiste en hallar el exponente x dada la observación de la clave pública y, el generador g y el módulo p:
+  
+
+x=log 
+g
+​
+ (y)(modp)
+Este problema matemático se comporta en la práctica como una función unidireccional. Para campos de números primos grandes, el algoritmo clásico más eficiente para resolver el logaritmo discreto es el algoritmo de Criba de Campo de Números Generalizado (GNFS), que presenta una complejidad subexponencial. Debido a esta complejidad subexponencial, los tamaños de clave de DSA deben incrementarse de manera agresiva a medida que se requieren mayores niveles de protección informática, obligando al uso de módulos de 3072 bits para igualar la seguridad de una clave simétrica estándar de 128 bits.   
+
+Por el contrario, la Criptografía de Curva Elíptica (ECC) opera sobre el Problema del Logaritmo Discreto en Curvas Elípticas (ECDLP), para el cual no se conocen algoritmos de resolución con complejidad subexponencial en computación clásica, permitiendo ofrecer el mismo nivel de resistencia criptográfica con claves de apenas 256 bits, lo que reduce sustancialmente el coste de almacenamiento, transmisión y cómputo de los dispositivos modernos.   
+
+9. Aplicaciones de DSA
+Durante su período de vigencia activa, DSA se integró en la infraestructura de seguridad de múltiples sistemas informáticos globales :   
+
+Secure Shell (Protocolo SSH): DSA constituyó históricamente uno de los algoritmos de autenticación por defecto empleados para verificar la identidad de servidores y clientes en accesos remotos seguros. No obstante, el estándar original del protocolo SSH limitó de forma estricta las claves DSA a una longitud máxima de 1024 bits, lo que equivale a un nivel de seguridad simétrica de solo 80 bits. Debido a esta debilidad intrínseca frente al incremento del poder de cómputo, el algoritmo fue desactivado y deprecado por defecto en la suite OpenSSH a partir de su versión 7.0 lanzada en 2015.   
+
+Estándar OpenPGP: En los sistemas de correo electrónico seguro y firma de archivos basados en el estándar OpenPGP (RFC 4880), DSA actuó como el mecanismo predilecto para la creación de firmas digitales, operando habitualmente en combinación con algoritmos simétricos como ElGamal para las tareas de cifrado de mensajes.   
+
+Protocolo SSL/TLS: En las etapas de negociación inicial (handshake) de versiones antiguas de HTTPS, DSA se ofrecía como una alternativa para la validación de certificados de servidor, aunque su adopción industrial siempre se situó muy por detrás de RSA debido a la lentitud del proceso de verificación en navegadores web cliente.   
+
+Descripción: Diagrama de secuencia temporal que describe la autenticación de un servidor SSH mediante el envío del par de firmas DSA (r, s) computado sobre el identificador de sesión, seguido de la verificación del cliente utilizando la clave pública alojada en el archivo de hosts conocidos.
+Fuente de imagen recomendada: Ilustración conceptual de flujo de arquitectura SSH (Secure Shell)
+Términos de búsqueda alternativa en internet: "SSH authentication flow chart DSA key exchange"
+
+10. Ventajas y Desventajas
+La idoneidad de DSA como herramienta de autenticación presenta balances asimétricos dependiendo de los requisitos específicos del entorno de implementación:
+
+Ventajas de DSA
+En términos de rendimiento operativo, el algoritmo DSA ofrece una velocidad notable en la generación de firmas digitales. Este beneficio matemático se deriva de que la operación de exponenciación modular más costosa de la firma, representada por el término g 
+k
+ (modp), es totalmente independiente del mensaje y de la clave privada, lo que permite que este cálculo se realice de forma anticipada (precomputación) en períodos de inactividad del procesador.   
+
+Asimismo, las firmas de DSA son de tamaño muy compacto en comparación con RSA; una firma de DSA para una clave de 2048 bits requiere únicamente transmitir dos enteros de 224 o 256 bits cada uno, reduciendo la penalización en el ancho de banda de las transmisiones de red. Adicionalmente, al haber sido promovido de forma oficial por el gobierno federal de los Estados Unidos, el algoritmo se distribuyó históricamente libre de trabas de patentes y regalías, impulsando su adopción inicial frente a competidores comerciales.   
+
+Desventajas de DSA
+La principal desventaja del algoritmo reside en su extrema sensibilidad y fragilidad ante cualquier fallo en la generación de la aleatoriedad de su nonce k. Si un generador de números aleatorios presenta un sesgo mínimo o si se repite un valor de k para firmar dos mensajes distintos utilizando la misma clave privada, un atacante pasivo puede recuperar de forma algebraica y completa la clave privada del usuario, comprometiendo todo el sistema de manera irreversible.   
+
+Por otra parte, a diferencia de RSA, la operación de verificación de firmas en DSA es computacionalmente lenta y exigente, requiriendo el cálculo de dos exponenciaciones modulares independientes (g 
+u 
+1
+​
+ 
+  y y 
+u 
+2
+​
+ 
+ ), lo que penaliza el rendimiento de los clientes ligeros encargados de validar miles de firmas por segundo. Finalmente, al basarse en la matemática clásica de campos finitos, DSA carece de resistencia frente a la computación cuántica, siendo completamente vulnerable ante el algoritmo de Shor, lo que obliga a su reemplazo definitivo en la transición hacia la criptografía post-cuántica.   
+
+11. Comparación entre DSA y RSA
+Para comprender la posición técnica de DSA frente a otros estándares asimétricos clásicos y modernos, la siguiente tabla detalla sus características operativas esenciales :   
+
+Parámetro Técnico	Algoritmo DSA	Algoritmo RSA	Algoritmo ECDSA	Algoritmo EdDSA (Ed25519)
+Estructura Matemática	
+Logaritmos discretos en campos finitos primos (Z 
+p
+∗
+​
+ ) 
+
+Factorización de números enteros compuestos muy grandes 
+
+Logaritmos discretos sobre curvas elípticas sobre campos finitos 
+
+Exponenciación sobre curvas de Edwards retorcidas 
+
+Tamaño de Clave Equivalente	
+2048 / 3072 bits 
+
+2048 / 3072 bits 
+
+224 / 256 bits 
+
+256 bits 
+
+Velocidad de Firma	
+Alta (con soporte de precomputación) 
+
+Muy baja (por el tamaño de los exponentes de firma) 
+
+Alta 
+
+Extremadamente alta (diseño optimizado para CPU moderna) 
+
+Velocidad de Verificación	
+Baja (requiere dos exponenciaciones) 
+
+Extremadamente alta (con exponentes de verificación pequeños) 
+
+Baja 
+
+Alta 
+
+Fragilidad ante Fallos del Nonce	
+Crítica (la reutilización o sesgo de k revela la clave privada) 
+
+Inexistente (no emplea nonces dinámicos para firmas básicas) 
+
+Crítica (comparte la debilidad de nonce con DSA) 
+
+Inexistente (el nonce se deriva de forma determinista) 
+
+Compatibilidad con Cifrado	
+No soportada (restringido a firmas por diseño) 
+
+Soportada nativamente (permite cifrar y firmar) 
+
+No soportada directamente (requiere protocolos híbridos como ECIES) 
+
+No soportada directamente (requiere conversión a Curve25519) 
+
+Estado de Estandarización	
+Deprecado por FIPS 186-5 para generación de firmas 
+
+Activo y aceptado (con longitudes mínimas de 2048-3072 bits) 
+
+Activo y de uso generalizado en internet y blockchain 
+
+Estándar moderno preferido y recomendado por el NIST 
+
+  
+12. Caso Práctico
+Para demostrar el comportamiento algebraico exacto de DSA, se presenta una simulación completa paso a paso empleando parámetros numéricos pequeños en un grupo cíclico de orden reducido :   
+
+Generación de Parámetros de Dominio
+Seleccionamos un número primo módulo p=53.   
+
+Buscamos un divisor primo q de (p−1). Como p−1=52=2 
+2
+ ⋅13, seleccionamos de manera exacta el divisor primo:
+
+q=13
+Calculamos el generador g a partir de un entero inicial h=2:
+
+g=h 
+(p−1)/q
+ (modp)⟹g=2 
+52/13
+ (mod53)⟹g=2 
+4
+ (mod53)=16
+
+Verificamos que 16 
+13
+ (mod53)≡1, confirmando que g=16 es un generador válido de orden 13 módulo 53.   
+
+Generación de Claves de Usuario
+El emisor selecciona su clave privada de forma secreta en el rango $$. Elegimos:
+
+x=7
+Calculamos la clave pública correspondiente y:
+
+y=g 
+x
+ (modp)⟹y=16 
+7
+ (mod53)
+Evaluamos mediante exponenciación modular paso a paso para evitar desbordamientos de enteros:
+
+16 
+1
+ ≡16(mod53)
+16 
+2
+ =256=4⋅53+44≡44(mod53)
+16 
+4
+ ≡44 
+2
+ =1936=36⋅53+28≡28(mod53)
+16 
+7
+ =16 
+4
+ ⋅16 
+2
+ ⋅16 
+1
+ ≡28⋅44⋅16=19712=371⋅53+49≡49(mod53)
+Por lo tanto, la clave pública del emisor es:
+
+y=49
+Proceso de Firma de un Mensaje
+El emisor genera un hash del mensaje M representado por el entero:
+
+H(M)=5
+Selecciona de forma secreta una clave efímera o nonce aleatorio k:
+
+k=5
+Calculamos el componente de firma r:
+
+r=(g 
+k
+ (modp))(modq)⟹r=(16 
+5
+ (mod53))(mod13)
+Evaluamos la potencia:
+
+16 
+5
+ =16 
+4
+ ⋅16 
+1
+ ≡28⋅16=448=8⋅53+24≡24(mod53)
+Reducimos el resultado módulo q:
+
+r=24(mod13)=11
+
+Como r=11
+
+=0, el componente de la firma es válido.   
+
+Calculamos el inverso modular de la clave efímera k módulo q, es decir, 5 
+−1
+ (mod13):
+Buscamos un entero k 
+−1
+  que satisfaga 5⋅k 
+−1
+ ≡1(mod13). Probando valores obtenemos que 5⋅8=40=3⋅13+1≡1(mod13). Por ende:
+
+k 
+−1
+ =8
+Calculamos el componente de firma s:
+
+s=k 
+−1
+ (H(M)+x⋅r)(modq)⟹s=8⋅(5+7⋅11)(mod13)
+s=8⋅(5+77)=8⋅82=656(mod13)
+Realizamos la división modular para hallar el residuo:
+
+656=50⋅13+6⟹s=6
+Como s=6
+
+=0, la firma digital generada para el mensaje es el par ordenado:
+
+(r,s)=(11,6)
+Proceso de Verificación de Firma
+El verificador recibe el mensaje M 
+′
+  con hash H(M 
+′
+ )=5 y la firma (r 
+′
+ ,s 
+′
+ )=(11,6), utilizando la clave pública del emisor y=49 y los parámetros públicos (53,13,16) :   
+
+Se comprueba que 11,6 están en el rango correcto $$, lo cual es verídico.   
+
+Calculamos el inverso modular de s 
+′
+  módulo q, es decir, 6 
+−1
+ (mod13):
+Buscamos un entero w tal que 6⋅w≡1(mod13). Evaluando obtenemos 6⋅11=66=5⋅13+1≡1(mod13). Por consiguiente:
+
+w=11
+Calculamos los coeficientes auxiliares u 
+1
+​
+  y u 
+2
+​
+ :
+
+u 
+1
+​
+ =(H(M 
+′
+ )⋅w)(modq)=(5⋅11)(mod13)=55(mod13)=3
+u 
+2
+​
+ =(r 
+′
+ ⋅w)(modq)=(11⋅11)(mod13)=121(mod13)=4
+Calculamos el componente de control v:
+
+v=((g 
+u 
+1
+​
+ 
+ ⋅y 
+u 
+2
+​
+ 
+ )(modp))(modq)⟹v=((16 
+3
+ ⋅49 
+4
+ )(mod53))(mod13)
+Evaluamos los términos exponenciales intermedios módulo 53:
+
+16 
+3
+ =4096=77⋅53+15≡15(mod53)
+49≡−4(mod53)⟹49 
+4
+ ≡(−4) 
+4
+ =256=4⋅53+44≡44(mod53)
+Multiplicamos y reducimos el resultado módulo 53:
+
+16 
+3
+ ⋅49 
+4
+ ≡15⋅44=660(mod53)
+660=12⋅53+24≡24(mod53)
+Finalmente, aplicamos el módulo de control q=13:
+
+v=24(mod13)=11
+Comparamos v con r 
+′
+ :
+Como v=11 y r 
+′
+ =11, la condición de igualdad v==r 
+′
+  se cumple de manera exacta. La firma digital ha sido verificada de forma exitosa como auténtica, íntegra y legítima.   
+
+13. Conclusiones
+El Algoritmo de Firma Digital (DSA) constituye una pieza fundamental en la historia del desarrollo de la criptografía de clave pública. Su introducción por parte del NIST en 1991 rompió el monopolio fáctico que ejercía la tecnología propietaria RSA en los albores del procesamiento digital de transacciones, allanando el camino para la adopción masiva y libre de regalías de la autenticación de datos en la administración pública y el sector corporativo internacional. Desde el punto de vista del diseño de sistemas, DSA demostró la viabilidad de implementar esquemas asimétricos especializados en tareas únicas de autenticación, optimizando la longitud de las firmas y agilizando el firmado en sistemas embebidos de la década de 1990.   
+
+No obstante, el declive y posterior retiro definitivo de DSA en el estándar federal FIPS 186-5 en 2023 aporta lecciones fundamentales para la ingeniería de la seguridad contemporánea. La extrema fragilidad matemática del algoritmo frente a fallas imperceptibles en la generación de números aleatorios evidenció que la seguridad de un diseño de software o hardware no puede depender de supuestos ideales de implementación de la aleatoriedad física.   
+
+Esta debilidad estructural impulsó el desarrollo de estándares más robustos, como las firmas deterministas descritas en la norma RFC 6979, y aceleró la adopción de esquemas basados en curvas elípticas, los cuales ofrecen una resiliencia muy superior con requisitos de recursos computacionales sustancialmente menores. En el panorama actual, la sustitución completa de DSA por alternativas avanzadas como Ed25519 y el desarrollo de primitivas preparadas para la era cuántica consolidan el fin del ciclo de vida operativo de un algoritmo pionero.   
+
+Referencias
+National Institute of Standards and Technology (NIST). (1994). FIPS PUB 186: Digital Signature Standard (DSS). U.S. Department of Commerce.   
+
+National Institute of Standards and Technology (NIST). (2013). FIPS PUB 186-4: Digital Signature Standard (DSS). U.S. Department of Commerce.   
+
+National Institute of Standards and Technology (NIST). (2023). FIPS PUB 186-5: Digital Signature Standard (DSS). U.S. Department of Commerce.   
+
+Pornin, T. (2013). RFC 6979: Deterministic Usage of the Digital Signature Algorithm (DSA) and Elliptic Curve Digital Signature Algorithm (ECDSA). Internet Engineering Task Force (IETF).   
+
+Schneier, B. (1996). Applied Cryptography: Protocols, Algorithms, and Source Code in C (2.ª ed.). John Wiley & Sons.   
+
+Corsec Security. (2023). FIPS 186-5 & Its Impact on FIPS 140-3.   
+
+Encryption Consulting. (2026). Comparing SSH Keys: RSA, DSA, ECDSA, and EdDSA/Ed25519.   
+
+Shainer, G. (2016). DSA (Digital Signature Algorithm): Overview and Implementation.   
+
+Denunciar contenido inapropiadoSe abre en una ventana nueva

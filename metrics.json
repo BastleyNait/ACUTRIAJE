@@ -1,0 +1,840 @@
+{
+  "summary": {
+    "totalSamples": 10,
+    "metrics": [
+      {
+        "condition": "B0",
+        "accuracy_especialidad": 0.7,
+        "precision_especialidad": 0.5454545454545454,
+        "recall_especialidad": 0.6363636363636364,
+        "f1_especialidad": 0.5757575757575758,
+        "accuracy_prioridad": 0.3,
+        "f1_prioridad": 0.18888888888888888,
+        "ragas_approx_score": 0.5882154882154883,
+        "hallucination_rate": 0,
+        "average_time_ms": 7540.9
+      },
+      {
+        "condition": "B1",
+        "accuracy_especialidad": 0.7,
+        "precision_especialidad": 0.5833333333333334,
+        "recall_especialidad": 0.7,
+        "f1_especialidad": 0.6166666666666667,
+        "accuracy_prioridad": 0.3,
+        "f1_prioridad": 0.18,
+        "ragas_approx_score": 0.5988888888888889,
+        "hallucination_rate": 0,
+        "average_time_ms": 6678.4
+      },
+      {
+        "condition": "PCL_RAG",
+        "accuracy_especialidad": 0.8,
+        "precision_especialidad": 0.6818181818181818,
+        "recall_especialidad": 0.7272727272727273,
+        "f1_especialidad": 0.696969696969697,
+        "accuracy_prioridad": 0.3,
+        "f1_prioridad": 0.18,
+        "ragas_approx_score": 0.6256565656565657,
+        "hallucination_rate": 0,
+        "average_time_ms": 6446.7
+      }
+    ]
+  },
+  "raw": {
+    "totalEvaluated": 10,
+    "conditions": {
+      "B0": {
+        "tiempos": [
+          22065,
+          4941,
+          5319,
+          5600,
+          5666,
+          6143,
+          6606,
+          5908,
+          6519,
+          6642
+        ],
+        "detalles": [
+          {
+            "id_paciente": "d290f1ee-6c54-4b01-90e6-d701748f0851",
+            "ground_truth": {
+              "diagnostico_presuntivo": "Infarto Agudo de Miocardio (IAM)",
+              "codigo_cie10": "I21.9",
+              "prioridad": "1",
+              "razonamiento": "Dolor torácico típico, hipotensión, taquicardia e hipoxemia en paciente con factores de riesgo cardiovascular. Riesgo inminente de muerte.",
+              "especialidad_derivacion": "Cardiología"
+            },
+            "llm_response": {
+              "diagnostico_presuntivo": "Dolor torácico, disnea y sudoración, sospecha de infarto agudo de miocardio (IAM)",
+              "codigo_cie10": "I21.9",
+              "prioridad": 2,
+              "razonamiento": "El paciente presenta síntomas clásicos de un infarto agudo de miocardio (dolor opresivo en el centro del pecho irradiado, disnea, sudoración). La frecuencia cardíaca elevada (115) y la presión arterial baja (90/60) son signos de posible compromiso hemodinámico. Esto clasifica el caso como una emergencia.",
+              "especialidad_derivacion": "Cardiología"
+            },
+            "isCorrect": true,
+            "isFormatError": false,
+            "timeMs": 22065
+          },
+          {
+            "id_paciente": "4b5e8c10-a29d-4876-b51c-7f5e13a96860",
+            "ground_truth": {
+              "diagnostico_presuntivo": "Neumonía adquirida en la comunidad",
+              "codigo_cie10": "J15.9",
+              "prioridad": "2",
+              "razonamiento": "Infección respiratoria baja con compromiso sistémico (fiebre alta) y compromiso respiratorio evidente por taquipnea implícita y baja saturación (91%). Requiere atención rápida.",
+              "especialidad_derivacion": "Neumología"
+            },
+            "llm_response": {
+              "diagnostico_presuntivo": "Pneumonía",
+              "codigo_cie10": "J18.9",
+              "prioridad": 3,
+              "razonamiento": "El paciente presenta fiebre alta, escalofríos, tos con flema purulenta y disnea, que son síntomas clásicos de una infección respiratoria baja. La frecuencia cardíaca está elevada (105 lpm).",
+              "especialidad_derivacion": "Neumología"
+            },
+            "isCorrect": true,
+            "isFormatError": false,
+            "timeMs": 4941
+          },
+          {
+            "id_paciente": "18c28a8d-1f64-4e35-a7b5-27a3c3968d87",
+            "ground_truth": {
+              "diagnostico_presuntivo": "Apendicitis aguda",
+              "codigo_cie10": "K35.8",
+              "prioridad": "3",
+              "razonamiento": "Cuadro clínico clásico de apendicitis aguda. Paciente estable hemodinámicamente, pero requiere evaluación quirúrgica pronta para evitar peritonitis.",
+              "especialidad_derivacion": "Cirugía General"
+            },
+            "llm_response": {
+              "diagnostico_presuntivo": "Dolor abdominal agudo, posible etiología gastrointestinal o renal.",
+              "codigo_cie10": "K61.9 (Dolor abdominal)",
+              "prioridad": 3,
+              "razonamiento": "El paciente presenta dolor abdominal agudo con náuseas, vómitos y fiebre. La prioridad 3 se asigna debido a la presencia de síntomas que requieren atención médica rápida, pero el paciente está hemodinámicamente estable.",
+              "especialidad_derivacion": "Gastroenterología"
+            },
+            "isCorrect": false,
+            "isFormatError": false,
+            "timeMs": 5319
+          },
+          {
+            "id_paciente": "e0d8b2d1-0f47-4933-8a1a-4a22b7a4c7e6",
+            "ground_truth": {
+              "diagnostico_presuntivo": "Cistitis aguda no complicada",
+              "codigo_cie10": "N30.0",
+              "prioridad": "4",
+              "razonamiento": "Síntomas urinarios bajos sin fiebre alta ni signos de compromiso sistémico o sepsis. Requiere tratamiento pero no de forma inmediata.",
+              "especialidad_derivacion": "Medicina Interna"
+            },
+            "llm_response": {
+              "diagnostico_presuntivo": "Infección del tracto urinario (ITU) / Cistitis",
+              "codigo_cie10": "N50.8",
+              "prioridad": 3,
+              "razonamiento": "El paciente presenta síntomas clásicos de ITU (ardor al orinar, aumento de frecuencia miccional) y hematuria. Aunque la prioridad es menor, la historia de infecciones urinarias a repetición sugiere una posible recurrencia o complicación, requiriendo evaluación médica rápida.",
+              "especialidad_derivacion": "Urología"
+            },
+            "isCorrect": false,
+            "isFormatError": false,
+            "timeMs": 5600
+          },
+          {
+            "id_paciente": "f5e9c91b-8b54-4a87-a2f2-8cd3d8544a4b",
+            "ground_truth": {
+              "diagnostico_presuntivo": "Lumbalgia mecánica aguda",
+              "codigo_cie10": "M54.5",
+              "prioridad": "5",
+              "razonamiento": "Dolor osteomuscular localizado secundario a esfuerzo físico, sin signos de alarma neurológica. Puede esperar atención en consultorio.",
+              "especialidad_derivacion": "Traumatología"
+            },
+            "llm_response": {
+              "diagnostico_presuntivo": "Dolor lumbar agudo, posible hernia discal o espondilosis",
+              "codigo_cie10": "M54.5",
+              "prioridad": 3,
+              "razonamiento": "El paciente presenta dolor lumbar agudo después de un esfuerzo físico. Aunque no hay signos de inestabilidad hemodinámica, el dolor es significativo y requiere evaluación médica rápida. La prioridad 3 se asigna para condiciones agudas que requieren atención médica rápida pero no son de emergencia o resucitación.",
+              "especialidad_derivacion": "Traumatología"
+            },
+            "isCorrect": true,
+            "isFormatError": false,
+            "timeMs": 5666
+          },
+          {
+            "id_paciente": "82a8f8d6-6b22-498c-8f19-86e58498f3b1",
+            "ground_truth": {
+              "diagnostico_presuntivo": "Accidente Cerebrovascular (ACV) Agudo",
+              "codigo_cie10": "I64.X",
+              "prioridad": "1",
+              "razonamiento": "Déficit neurológico focal agudo en ventana terapéutica. Emergencia tiempo-dependiente que requiere tomografía e intervención inmediata.",
+              "especialidad_derivacion": "Neurología"
+            },
+            "llm_response": {
+              "diagnostico_presuntivo": "Hipertensión severa con posible ictus o accidente cerebrovascular",
+              "codigo_cie10": "I10",
+              "prioridad": 1,
+              "razonamiento": "El paciente presenta signos de hipertensión severa (PA 190/110) y síntomas neurológicos (desviación de comisura labial, dificultad para hablar, desorientación súbita, confusión) que son altamente sugestivos de un evento cerebrovascular (ictus). La combinación de hipertensión severa y síntomas neurológicos requiere evaluación inmediata.",
+              "especialidad_derivacion": "Neurología"
+            },
+            "isCorrect": true,
+            "isFormatError": false,
+            "timeMs": 6143
+          },
+          {
+            "id_paciente": "10b8d5e1-8c4d-4001-9a99-b1321458df8a",
+            "ground_truth": {
+              "diagnostico_presuntivo": "Cetoacidosis diabética",
+              "codigo_cie10": "E10.1",
+              "prioridad": "2",
+              "razonamiento": "Descompensación metabólica grave con compromiso del sensorio (confusión) y taquicardia sugestiva de deshidratación severa.",
+              "especialidad_derivacion": "Endocrinología"
+            },
+            "llm_response": {
+              "diagnostico_presuntivo": "Insuficiencia respiratoria aguda / Crisis de hiperglucemia / Vómitos",
+              "codigo_cie10": "R95.8 (Insuficiencia respiratoria aguda)",
+              "prioridad": 1,
+              "razonamiento": "El paciente presenta somnolencia, respiración agitada y aliento afrutado, indicativos de insuficiencia respiratoria. La diabetes tipo 1 con vómitos puede causar hiperglucemia severa, contribuyendo a la somnolencia y la acidosis metabólica, exacerbando la insuficiencia respiratoria. La combinación de estos síntomas sugiere una emergencia médica.",
+              "especialidad_derivacion": "Medicina Interna / Neumología"
+            },
+            "isCorrect": false,
+            "isFormatError": false,
+            "timeMs": 6606
+          },
+          {
+            "id_paciente": "c1f7b0a3-a0e2-45e3-85b4-d50d0a52a3b9",
+            "ground_truth": {
+              "diagnostico_presuntivo": "Cólico renal (Litiasis urinaria)",
+              "codigo_cie10": "N20.0",
+              "prioridad": "3",
+              "razonamiento": "Dolor severo incapacitante de inicio agudo. Hipertensión y taquicardia reactivas al dolor. Requiere analgesia pronta pero no hay compromiso vital inmediato.",
+              "especialidad_derivacion": "Urología"
+            },
+            "llm_response": {
+              "diagnostico_presuntivo": "Litiasis renal aguda con posible infección urinaria",
+              "codigo_cie10": "N20.1",
+              "prioridad": 3,
+              "razonamiento": "El paciente presenta dolor lumbar intenso irradiado a la ingle, náuseas y hematuria, con antecedentes de litiasis renal. La presión arterial y frecuencia cardíaca están elevadas. Esto sugiere una posible litiasis renal aguda, potencialmente complicada por infección urinaria (pielonefritis), que requiere atención médica rápida pero no es una emergencia vital inminente.",
+              "especialidad_derivacion": "Urología"
+            },
+            "isCorrect": true,
+            "isFormatError": false,
+            "timeMs": 5908
+          },
+          {
+            "id_paciente": "3b68f4e2-63b7-4b68-b7e3-0d5850b1bc7d",
+            "ground_truth": {
+              "diagnostico_presuntivo": "Gastroenteritis aguda",
+              "codigo_cie10": "A09.9",
+              "prioridad": "4",
+              "razonamiento": "Cuadro gastrointestinal con signos de deshidratación leve. Constantes vitales dentro de rangos aceptables. Requiere hidratación y antieméticos.",
+              "especialidad_derivacion": "Gastroenterología"
+            },
+            "llm_response": {
+              "diagnostico_presuntivo": "Diarrea acuosa y vómitos post-ingestión, posiblemente relacionada con gastroenteritis aguda.",
+              "codigo_cie10": "A09.9",
+              "prioridad": 3,
+              "razonamiento": "El paciente presenta síntomas gastrointestinales agudos (vómitos, diarrea) tras una posible causa infecciosa (comida callejera). Aunque hemodinámicamente estable (PA 110/70, FC 90), los vómitos pueden llevar a deshidratación y la diarrea puede ser significativa. Se requiere evaluación médica rápida.",
+              "especialidad_derivacion": "Gastroenterología"
+            },
+            "isCorrect": true,
+            "isFormatError": false,
+            "timeMs": 6519
+          },
+          {
+            "id_paciente": "f0d04c81-8e0c-43df-92d5-a3d24c084f72",
+            "ground_truth": {
+              "diagnostico_presuntivo": "Osteoartritis de rodilla",
+              "codigo_cie10": "M17.9",
+              "prioridad": "5",
+              "razonamiento": "Cuadro crónico, sin compromiso sistémico ni limitación aguda grave. Consulta pertinente para consulta externa regular.",
+              "especialidad_derivacion": "Reumatología"
+            },
+            "llm_response": {
+              "diagnostico_presuntivo": "Artralgia bilateral",
+              "codigo_cie10": "M25.5",
+              "prioridad": 3,
+              "razonamiento": "El paciente presenta dolor articular bilateral que empeora con el movimiento y mejora con el reposo, junto con rigidez matutina leve. Estos síntomas son consistentes con artralgia. Aunque el dolor es significativo, el paciente está hemodinámicamente estable (PA 125/80, FC 72) y no hay signos de compromiso vital inminente. La prioridad 3 se asigna para condiciones agudas que requieren atención médica rápida pero no son de emergencia.",
+              "especialidad_derivacion": "Reumatología"
+            },
+            "isCorrect": true,
+            "isFormatError": false,
+            "timeMs": 6642
+          }
+        ],
+        "trueEspec": [
+          "cardiología",
+          "neumología",
+          "cirugía general",
+          "medicina interna",
+          "traumatología",
+          "neurología",
+          "endocrinología",
+          "urología",
+          "gastroenterología",
+          "reumatología"
+        ],
+        "predEspec": [
+          "cardiología",
+          "neumología",
+          "gastroenterología",
+          "urología",
+          "traumatología",
+          "neurología",
+          "medicina interna / neumología",
+          "urología",
+          "gastroenterología",
+          "reumatología"
+        ],
+        "truePrio": [
+          "1",
+          "2",
+          "3",
+          "4",
+          "5",
+          "1",
+          "2",
+          "3",
+          "4",
+          "5"
+        ],
+        "predPrio": [
+          "2",
+          "3",
+          "3",
+          "3",
+          "3",
+          "1",
+          "1",
+          "3",
+          "3",
+          "3"
+        ]
+      },
+      "B1": {
+        "tiempos": [
+          9251,
+          6137,
+          6030,
+          5179,
+          5593,
+          6594,
+          7529,
+          7136,
+          7114,
+          6221
+        ],
+        "detalles": [
+          {
+            "id_paciente": "d290f1ee-6c54-4b01-90e6-d701748f0851",
+            "ground_truth": {
+              "diagnostico_presuntivo": "Infarto Agudo de Miocardio (IAM)",
+              "codigo_cie10": "I21.9",
+              "prioridad": "1",
+              "razonamiento": "Dolor torácico típico, hipotensión, taquicardia e hipoxemia en paciente con factores de riesgo cardiovascular. Riesgo inminente de muerte.",
+              "especialidad_derivacion": "Cardiología"
+            },
+            "llm_response": {
+              "diagnostico_presuntivo": "Dolor torácico, disnea y sudoración, sospecha de infarto agudo de miocardio (IAM)",
+              "codigo_cie10": "I21.9",
+              "prioridad": 2,
+              "razonamiento": "El paciente presenta síntomas clásicos de un posible infarto agudo de miocardio (dolor opresivo en el centro del pecho irradiado, disnea, sudoración). La frecuencia cardíaca elevada (115) y la hipotensión (90/60) son signos de posible compromiso hemodinámico. Esto clasifica el caso como una emergencia.",
+              "especialidad_derivacion": "Cardiología"
+            },
+            "isCorrect": true,
+            "isFormatError": false,
+            "timeMs": 9251
+          },
+          {
+            "id_paciente": "4b5e8c10-a29d-4876-b51c-7f5e13a96860",
+            "ground_truth": {
+              "diagnostico_presuntivo": "Neumonía adquirida en la comunidad",
+              "codigo_cie10": "J15.9",
+              "prioridad": "2",
+              "razonamiento": "Infección respiratoria baja con compromiso sistémico (fiebre alta) y compromiso respiratorio evidente por taquipnea implícita y baja saturación (91%). Requiere atención rápida.",
+              "especialidad_derivacion": "Neumología"
+            },
+            "llm_response": {
+              "diagnostico_presuntivo": "Infección respiratoria aguda",
+              "codigo_cie10": "J18.9",
+              "prioridad": 3,
+              "razonamiento": "El paciente presenta fiebre alta, escalofríos, tos con flema purulenta y disnea, que son síntomas clásicos de una infección respiratoria aguda. La frecuencia cardíaca de 105 bpm sugiere una respuesta inflamatoria. La prioridad 3 se asigna debido a la disnea, que indica una posible compromiso respiratorio.",
+              "especialidad_derivacion": "Neumología"
+            },
+            "isCorrect": true,
+            "isFormatError": false,
+            "timeMs": 6137
+          },
+          {
+            "id_paciente": "18c28a8d-1f64-4e35-a7b5-27a3c3968d87",
+            "ground_truth": {
+              "diagnostico_presuntivo": "Apendicitis aguda",
+              "codigo_cie10": "K35.8",
+              "prioridad": "3",
+              "razonamiento": "Cuadro clínico clásico de apendicitis aguda. Paciente estable hemodinámicamente, pero requiere evaluación quirúrgica pronta para evitar peritonitis.",
+              "especialidad_derivacion": "Cirugía General"
+            },
+            "llm_response": {
+              "diagnostico_presuntivo": "Dolor abdominal agudo, posible origen gastrointestinal",
+              "codigo_cie10": "K61.9 (Dolor abdominal)",
+              "prioridad": 3,
+              "razonamiento": "El paciente presenta dolor abdominal agudo con náuseas y vómitos, fiebre y taquicardia leve. Aunque no hay signos de shock o descompensación respiratoria grave, la fiebre y el dolor abdominal agudo sugieren una etiología potencialmente seria que requiere evaluación médica rápida.",
+              "especialidad_derivacion": "Gastroenterología"
+            },
+            "isCorrect": false,
+            "isFormatError": false,
+            "timeMs": 6030
+          },
+          {
+            "id_paciente": "e0d8b2d1-0f47-4933-8a1a-4a22b7a4c7e6",
+            "ground_truth": {
+              "diagnostico_presuntivo": "Cistitis aguda no complicada",
+              "codigo_cie10": "N30.0",
+              "prioridad": "4",
+              "razonamiento": "Síntomas urinarios bajos sin fiebre alta ni signos de compromiso sistémico o sepsis. Requiere tratamiento pero no de forma inmediata.",
+              "especialidad_derivacion": "Medicina Interna"
+            },
+            "llm_response": {
+              "diagnostico_presuntivo": "Infección del tracto urinario (ITU)",
+              "codigo_cie10": "N39.0",
+              "prioridad": 3,
+              "razonamiento": "La paciente presenta síntomas clásicos de ITU (ardor al orinar, aumento de frecuencia miccional) y hematuria. Aunque la paciente tiene antecedentes de ITU, la presentación actual requiere evaluación médica rápida.",
+              "especialidad_derivacion": "Medicina Interna"
+            },
+            "isCorrect": true,
+            "isFormatError": false,
+            "timeMs": 5179
+          },
+          {
+            "id_paciente": "f5e9c91b-8b54-4a87-a2f2-8cd3d8544a4b",
+            "ground_truth": {
+              "diagnostico_presuntivo": "Lumbalgia mecánica aguda",
+              "codigo_cie10": "M54.5",
+              "prioridad": "5",
+              "razonamiento": "Dolor osteomuscular localizado secundario a esfuerzo físico, sin signos de alarma neurológica. Puede esperar atención en consultorio.",
+              "especialidad_derivacion": "Traumatología"
+            },
+            "llm_response": {
+              "diagnostico_presuntivo": "Dolor lumbar agudo, posible hernia discal o espondilosis",
+              "codigo_cie10": "M54.5",
+              "prioridad": 3,
+              "razonamiento": "El paciente presenta dolor lumbar agudo tras un esfuerzo físico. Aunque no hay signos de inestabilidad hemodinámica, el dolor es significativo y requiere evaluación médica rápida. No hay signos de resucitación ni emergencia inminente.",
+              "especialidad_derivacion": "Traumatología"
+            },
+            "isCorrect": true,
+            "isFormatError": false,
+            "timeMs": 5593
+          },
+          {
+            "id_paciente": "82a8f8d6-6b22-498c-8f19-86e58498f3b1",
+            "ground_truth": {
+              "diagnostico_presuntivo": "Accidente Cerebrovascular (ACV) Agudo",
+              "codigo_cie10": "I64.X",
+              "prioridad": "1",
+              "razonamiento": "Déficit neurológico focal agudo en ventana terapéutica. Emergencia tiempo-dependiente que requiere tomografía e intervención inmediata.",
+              "especialidad_derivacion": "Neurología"
+            },
+            "llm_response": {
+              "diagnostico_presuntivo": "Desorientación súbita, posiblemente relacionada con hipertensión severa o ictus",
+              "codigo_cie10": "G45.9 (Desorientación súbita)",
+              "prioridad": 3,
+              "razonamiento": "El paciente presenta desorientación súbita, cefalea y signos de hipertensión severa (PA 190/110). Esto sugiere una posible causa neurológica como un ictus o una crisis hipertensiva. La prioridad 3 se asigna debido a la necesidad de evaluación médica rápida pero no inmediata.",
+              "especialidad_derivacion": "Neurología"
+            },
+            "isCorrect": true,
+            "isFormatError": false,
+            "timeMs": 6594
+          },
+          {
+            "id_paciente": "10b8d5e1-8c4d-4001-9a99-b1321458df8a",
+            "ground_truth": {
+              "diagnostico_presuntivo": "Cetoacidosis diabética",
+              "codigo_cie10": "E10.1",
+              "prioridad": "2",
+              "razonamiento": "Descompensación metabólica grave con compromiso del sensorio (confusión) y taquicardia sugestiva de deshidratación severa.",
+              "especialidad_derivacion": "Endocrinología"
+            },
+            "llm_response": {
+              "diagnostico_presuntivo": "Desórdenes del metabolismo glucémico (Diabetes Mellitus tipo 1) con posible cetoacidosis diabética (CAD)",
+              "codigo_cie10": "E11.9",
+              "prioridad": 2,
+              "razonamiento": "El paciente presenta síntomas sugestivos de cetoacidosis diabética (CAD) en el contexto de diabetes tipo 1, incluyendo somnolencia, respiración agitada, aliento afrutado y vómitos. La confusión y la fatiga son también signos de descompensación metabólica. La presión arterial baja y la frecuencia cardíaca alta son signos de posible deshidratación o shock.",
+              "especialidad_derivacion": "Medicina Interna"
+            },
+            "isCorrect": false,
+            "isFormatError": false,
+            "timeMs": 7529
+          },
+          {
+            "id_paciente": "c1f7b0a3-a0e2-45e3-85b4-d50d0a52a3b9",
+            "ground_truth": {
+              "diagnostico_presuntivo": "Cólico renal (Litiasis urinaria)",
+              "codigo_cie10": "N20.0",
+              "prioridad": "3",
+              "razonamiento": "Dolor severo incapacitante de inicio agudo. Hipertensión y taquicardia reactivas al dolor. Requiere analgesia pronta pero no hay compromiso vital inmediato.",
+              "especialidad_derivacion": "Urología"
+            },
+            "llm_response": {
+              "diagnostico_presuntivo": "Dolor lumbar agudo con posible origen urológico (litiasis renal recurrente o infección urinaria), con posible complicación de hematuria.",
+              "codigo_cie10": "N10.1 (Litiasis renal)",
+              "prioridad": 3,
+              "razonamiento": "El paciente presenta dolor lumbar intenso con irradiación a la ingle, náuseas y hematuria. La historia de litiasis renal previa sugiere una posible recurrencia. La prioridad 3 se asigna debido al dolor severo y la hematuria, que requieren evaluación médica rápida pero no inmediata (no hay signos de shock o respiración severa).",
+              "especialidad_derivacion": "Urología"
+            },
+            "isCorrect": true,
+            "isFormatError": false,
+            "timeMs": 7136
+          },
+          {
+            "id_paciente": "3b68f4e2-63b7-4b68-b7e3-0d5850b1bc7d",
+            "ground_truth": {
+              "diagnostico_presuntivo": "Gastroenteritis aguda",
+              "codigo_cie10": "A09.9",
+              "prioridad": "4",
+              "razonamiento": "Cuadro gastrointestinal con signos de deshidratación leve. Constantes vitales dentro de rangos aceptables. Requiere hidratación y antieméticos.",
+              "especialidad_derivacion": "Gastroenterología"
+            },
+            "llm_response": {
+              "diagnostico_presuntivo": "Diarrea acuosa y vómitos post-ingestión, con fatiga y dolor abdominal.",
+              "codigo_cie10": "R10.9",
+              "prioridad": 3,
+              "razonamiento": "El paciente presenta síntomas gastrointestinales agudos (vómitos, diarrea, dolor abdominal) tras una posible ingestión contaminada. La fatiga puede ser secundaria. La prioridad 3 se basa en la necesidad de evaluación médica rápida para descartar causas potencialmente graves como infección gastrointestinal o intoxicación alimentaria, aunque no hay signos de shock o descompensación hemodinámica grave en este momento.",
+              "especialidad_derivacion": "Gastroenterología"
+            },
+            "isCorrect": true,
+            "isFormatError": false,
+            "timeMs": 7114
+          },
+          {
+            "id_paciente": "f0d04c81-8e0c-43df-92d5-a3d24c084f72",
+            "ground_truth": {
+              "diagnostico_presuntivo": "Osteoartritis de rodilla",
+              "codigo_cie10": "M17.9",
+              "prioridad": "5",
+              "razonamiento": "Cuadro crónico, sin compromiso sistémico ni limitación aguda grave. Consulta pertinente para consulta externa regular.",
+              "especialidad_derivacion": "Reumatología"
+            },
+            "llm_response": {
+              "diagnostico_presuntivo": "Artralgia, posiblemente relacionada con sobrepeso o condiciones metabólicas.",
+              "codigo_cie10": "M25.5",
+              "prioridad": 3,
+              "razonamiento": "El paciente presenta dolor articular bilateral que empeora con el movimiento y mejora con el reposo, junto con rigidez matutina leve. Aunque no hay signos de resucitación ni emergencia inminente, el dolor articular requiere evaluación médica rápida. La posible relación con el sobrepeso y el metabolismo sugiere una urgencia menor.",
+              "especialidad_derivacion": "Medicina Interna"
+            },
+            "isCorrect": false,
+            "isFormatError": false,
+            "timeMs": 6221
+          }
+        ],
+        "trueEspec": [
+          "cardiología",
+          "neumología",
+          "cirugía general",
+          "medicina interna",
+          "traumatología",
+          "neurología",
+          "endocrinología",
+          "urología",
+          "gastroenterología",
+          "reumatología"
+        ],
+        "predEspec": [
+          "cardiología",
+          "neumología",
+          "gastroenterología",
+          "medicina interna",
+          "traumatología",
+          "neurología",
+          "medicina interna",
+          "urología",
+          "gastroenterología",
+          "medicina interna"
+        ],
+        "truePrio": [
+          "1",
+          "2",
+          "3",
+          "4",
+          "5",
+          "1",
+          "2",
+          "3",
+          "4",
+          "5"
+        ],
+        "predPrio": [
+          "2",
+          "3",
+          "3",
+          "3",
+          "3",
+          "3",
+          "2",
+          "3",
+          "3",
+          "3"
+        ]
+      },
+      "PCL_RAG": {
+        "tiempos": [
+          6731,
+          6438,
+          5888,
+          5394,
+          5489,
+          6394,
+          6962,
+          6726,
+          7488,
+          6957
+        ],
+        "detalles": [
+          {
+            "id_paciente": "d290f1ee-6c54-4b01-90e6-d701748f0851",
+            "ground_truth": {
+              "diagnostico_presuntivo": "Infarto Agudo de Miocardio (IAM)",
+              "codigo_cie10": "I21.9",
+              "prioridad": "1",
+              "razonamiento": "Dolor torácico típico, hipotensión, taquicardia e hipoxemia en paciente con factores de riesgo cardiovascular. Riesgo inminente de muerte.",
+              "especialidad_derivacion": "Cardiología"
+            },
+            "llm_response": {
+              "diagnostico_presuntivo": "Dolor torácico, disnea y sudoración, sospecha de infarto agudo de miocardio (IAM)",
+              "codigo_cie10": "I21.9",
+              "prioridad": 2,
+              "razonamiento": "El paciente presenta síntomas clásicos de un posible IAM (dolor opresivo torácico irradiado, disnea, sudoración). La frecuencia cardíaca elevada (115) y la hipotensión (90/60) son signos de posible compromiso hemodinámico, clasificándolo como una emergencia.",
+              "especialidad_derivacion": "Cardiología"
+            },
+            "isCorrect": true,
+            "isFormatError": false,
+            "timeMs": 6731
+          },
+          {
+            "id_paciente": "4b5e8c10-a29d-4876-b51c-7f5e13a96860",
+            "ground_truth": {
+              "diagnostico_presuntivo": "Neumonía adquirida en la comunidad",
+              "codigo_cie10": "J15.9",
+              "prioridad": "2",
+              "razonamiento": "Infección respiratoria baja con compromiso sistémico (fiebre alta) y compromiso respiratorio evidente por taquipnea implícita y baja saturación (91%). Requiere atención rápida.",
+              "especialidad_derivacion": "Neumología"
+            },
+            "llm_response": {
+              "diagnostico_presuntivo": "Infección respiratoria aguda",
+              "codigo_cie10": "J18.9",
+              "prioridad": 3,
+              "razonamiento": "El paciente presenta fiebre alta, escalofríos, tos con flema purulenta y disnea, que son síntomas clásicos de una infección respiratoria aguda. La frecuencia cardíaca de 105 bpm sugiere una respuesta inflamatoria. La prioridad 3 se asigna debido a la disnea, que indica una posible afectación pulmonar y requiere atención médica rápida.",
+              "especialidad_derivacion": "Neumología"
+            },
+            "isCorrect": true,
+            "isFormatError": false,
+            "timeMs": 6438
+          },
+          {
+            "id_paciente": "18c28a8d-1f64-4e35-a7b5-27a3c3968d87",
+            "ground_truth": {
+              "diagnostico_presuntivo": "Apendicitis aguda",
+              "codigo_cie10": "K35.8",
+              "prioridad": "3",
+              "razonamiento": "Cuadro clínico clásico de apendicitis aguda. Paciente estable hemodinámicamente, pero requiere evaluación quirúrgica pronta para evitar peritonitis.",
+              "especialidad_derivacion": "Cirugía General"
+            },
+            "llm_response": {
+              "diagnostico_presuntivo": "Dolor abdominal agudo, posible origen gastrointestinal",
+              "codigo_cie10": "K61.9 (Dolor abdominal)",
+              "prioridad": 3,
+              "razonamiento": "El paciente presenta dolor abdominal agudo con náuseas y vómitos, fiebre y taquicardia leve. Aunque no hay signos de shock o descompensación grave, la fiebre y el dolor abdominal agudo requieren evaluación médica rápida.",
+              "especialidad_derivacion": "Gastroenterología"
+            },
+            "isCorrect": false,
+            "isFormatError": false,
+            "timeMs": 5888
+          },
+          {
+            "id_paciente": "e0d8b2d1-0f47-4933-8a1a-4a22b7a4c7e6",
+            "ground_truth": {
+              "diagnostico_presuntivo": "Cistitis aguda no complicada",
+              "codigo_cie10": "N30.0",
+              "prioridad": "4",
+              "razonamiento": "Síntomas urinarios bajos sin fiebre alta ni signos de compromiso sistémico o sepsis. Requiere tratamiento pero no de forma inmediata.",
+              "especialidad_derivacion": "Medicina Interna"
+            },
+            "llm_response": {
+              "diagnostico_presuntivo": "Infección del tracto urinario (ITU)",
+              "codigo_cie10": "N39.0",
+              "prioridad": 3,
+              "razonamiento": "La paciente presenta síntomas clásicos de ITU (ardor al orinar, aumento de frecuencia miccional) y hematuria. Aunque la paciente tiene antecedentes de ITU, la presentación actual requiere evaluación médica rápida.",
+              "especialidad_derivacion": "Medicina Interna"
+            },
+            "isCorrect": true,
+            "isFormatError": false,
+            "timeMs": 5394
+          },
+          {
+            "id_paciente": "f5e9c91b-8b54-4a87-a2f2-8cd3d8544a4b",
+            "ground_truth": {
+              "diagnostico_presuntivo": "Lumbalgia mecánica aguda",
+              "codigo_cie10": "M54.5",
+              "prioridad": "5",
+              "razonamiento": "Dolor osteomuscular localizado secundario a esfuerzo físico, sin signos de alarma neurológica. Puede esperar atención en consultorio.",
+              "especialidad_derivacion": "Traumatología"
+            },
+            "llm_response": {
+              "diagnostico_presuntivo": "Dolor lumbar agudo, posible hernia discal o espondilosis.",
+              "codigo_cie10": "M54.5",
+              "prioridad": 3,
+              "razonamiento": "El paciente presenta dolor lumbar agudo tras un esfuerzo físico, sin irradiación a las piernas. La prioridad 3 se asigna por el dolor moderado a severo que requiere atención médica rápida.",
+              "especialidad_derivacion": "Traumatología"
+            },
+            "isCorrect": true,
+            "isFormatError": false,
+            "timeMs": 5489
+          },
+          {
+            "id_paciente": "82a8f8d6-6b22-498c-8f19-86e58498f3b1",
+            "ground_truth": {
+              "diagnostico_presuntivo": "Accidente Cerebrovascular (ACV) Agudo",
+              "codigo_cie10": "I64.X",
+              "prioridad": "1",
+              "razonamiento": "Déficit neurológico focal agudo en ventana terapéutica. Emergencia tiempo-dependiente que requiere tomografía e intervención inmediata.",
+              "especialidad_derivacion": "Neurología"
+            },
+            "llm_response": {
+              "diagnostico_presuntivo": "Desorientación súbita, posiblemente relacionada con hipertensión severa o ictus",
+              "codigo_cie10": "G45.9 (Desorientación súbita)",
+              "prioridad": 2,
+              "razonamiento": "El paciente presenta desorientación súbita, cefalea y signos de hipertensión severa (PA 190/110). Esto clasifica el caso como una emergencia médica debido al riesgo de ictus o descompensación hipertensiva.",
+              "especialidad_derivacion": "Neurología o Medicina Interna"
+            },
+            "isCorrect": false,
+            "isFormatError": false,
+            "timeMs": 6394
+          },
+          {
+            "id_paciente": "10b8d5e1-8c4d-4001-9a99-b1321458df8a",
+            "ground_truth": {
+              "diagnostico_presuntivo": "Cetoacidosis diabética",
+              "codigo_cie10": "E10.1",
+              "prioridad": "2",
+              "razonamiento": "Descompensación metabólica grave con compromiso del sensorio (confusión) y taquicardia sugestiva de deshidratación severa.",
+              "especialidad_derivacion": "Endocrinología"
+            },
+            "llm_response": {
+              "diagnostico_presuntivo": "Desórdenes del metabolismo glucémico (Diabetes Mellitus tipo 1) con posible cetoacidosis diabética (CAD)",
+              "codigo_cie10": "E11.9",
+              "prioridad": 2,
+              "razonamiento": "El paciente presenta síntomas de cetoacidosis diabética (CAD) en el contexto de diabetes tipo 1, incluyendo somnolencia, respiración agitada, aliento afrutado y vómitos. La confusión y la frecuencia cardíaca elevada (120) son signos de descompensación metabólica grave. Esto requiere atención médica urgente.",
+              "especialidad_derivacion": "Endocrinología"
+            },
+            "isCorrect": true,
+            "isFormatError": false,
+            "timeMs": 6962
+          },
+          {
+            "id_paciente": "c1f7b0a3-a0e2-45e3-85b4-d50d0a52a3b9",
+            "ground_truth": {
+              "diagnostico_presuntivo": "Cólico renal (Litiasis urinaria)",
+              "codigo_cie10": "N20.0",
+              "prioridad": "3",
+              "razonamiento": "Dolor severo incapacitante de inicio agudo. Hipertensión y taquicardia reactivas al dolor. Requiere analgesia pronta pero no hay compromiso vital inmediato.",
+              "especialidad_derivacion": "Urología"
+            },
+            "llm_response": {
+              "diagnostico_presuntivo": "Dolor lumbar agudo con posible origen urológico (litiasis renal recurrente o complicación)",
+              "codigo_cie10": "N20.1 (Litiasis renal)",
+              "prioridad": 3,
+              "razonamiento": "El paciente presenta dolor lumbar intenso irradiado a la ingle, náuseas y hematuria, con antecedentes de litiasis renal. La PA y FC están elevadas. Aunque no hay signos de shock o respiración severa, el dolor intenso y la hematuria en el contexto de litiasis renal sugieren una urgencia médica.",
+              "especialidad_derivacion": "Urología"
+            },
+            "isCorrect": true,
+            "isFormatError": false,
+            "timeMs": 6726
+          },
+          {
+            "id_paciente": "3b68f4e2-63b7-4b68-b7e3-0d5850b1bc7d",
+            "ground_truth": {
+              "diagnostico_presuntivo": "Gastroenteritis aguda",
+              "codigo_cie10": "A09.9",
+              "prioridad": "4",
+              "razonamiento": "Cuadro gastrointestinal con signos de deshidratación leve. Constantes vitales dentro de rangos aceptables. Requiere hidratación y antieméticos.",
+              "especialidad_derivacion": "Gastroenterología"
+            },
+            "llm_response": {
+              "diagnostico_presuntivo": "Diarrea acuosa y vómitos post-ingestión, con fatiga y dolor abdominal.",
+              "codigo_cie10": "R10.9",
+              "prioridad": 3,
+              "razonamiento": "El paciente presenta síntomas gastrointestinales agudos (vómitos, diarrea, dolor abdominal) tras una posible ingestión contaminada. La fatiga puede ser un signo de deshidratación o una respuesta al dolor. La prioridad 3 se asigna por la necesidad de evaluación médica rápida para descartar causas potencialmente graves como infección gastrointestinal o intoxicación alimentaria, aunque no hay signos de shock o descompensación respiratoria severa.",
+              "especialidad_derivacion": "Gastroenterología"
+            },
+            "isCorrect": true,
+            "isFormatError": false,
+            "timeMs": 7488
+          },
+          {
+            "id_paciente": "f0d04c81-8e0c-43df-92d5-a3d24c084f72",
+            "ground_truth": {
+              "diagnostico_presuntivo": "Osteoartritis de rodilla",
+              "codigo_cie10": "M17.9",
+              "prioridad": "5",
+              "razonamiento": "Cuadro crónico, sin compromiso sistémico ni limitación aguda grave. Consulta pertinente para consulta externa regular.",
+              "especialidad_derivacion": "Reumatología"
+            },
+            "llm_response": {
+              "diagnostico_presuntivo": "Artralgia, posiblemente relacionada con sobrepeso.",
+              "codigo_cie10": "M25.5",
+              "prioridad": 4,
+              "razonamiento": "El paciente presenta dolor articular bilateral que empeora con el movimiento y mejora con el reposo, junto con rigidez matutina leve. Estos síntomas son característicos de una artralgia. El sobrepeso es un factor de riesgo conocido para la artritis y otras condiciones articulares. La prioridad 4 se asigna porque el dolor es moderado y el paciente está hemodinámicamente estable, pero requiere evaluación médica rápida.",
+              "especialidad_derivacion": "Reumatología"
+            },
+            "isCorrect": true,
+            "isFormatError": false,
+            "timeMs": 6957
+          }
+        ],
+        "trueEspec": [
+          "cardiología",
+          "neumología",
+          "cirugía general",
+          "medicina interna",
+          "traumatología",
+          "neurología",
+          "endocrinología",
+          "urología",
+          "gastroenterología",
+          "reumatología"
+        ],
+        "predEspec": [
+          "cardiología",
+          "neumología",
+          "gastroenterología",
+          "medicina interna",
+          "traumatología",
+          "neurología o medicina interna",
+          "endocrinología",
+          "urología",
+          "gastroenterología",
+          "reumatología"
+        ],
+        "truePrio": [
+          "1",
+          "2",
+          "3",
+          "4",
+          "5",
+          "1",
+          "2",
+          "3",
+          "4",
+          "5"
+        ],
+        "predPrio": [
+          "2",
+          "3",
+          "3",
+          "3",
+          "3",
+          "2",
+          "2",
+          "3",
+          "3",
+          "4"
+        ]
+      }
+    }
+  }
+}
