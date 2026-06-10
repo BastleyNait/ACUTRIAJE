@@ -383,6 +383,38 @@ Analiza este caso y devuélveme el JSON de diagnóstico.`;
           });
         }
 
+        // Hard Constraints: AINEs contraindicados en patología isquémica (IAM, Angina)
+        const ischemicTerms = ['infarto', 'iam', 'isquemia', 'isquémico', 'angina', 'coronari'];
+        const diagStr = (parsedDiagnosis.primaryDiagnosis || '').toLowerCase();
+        
+        if (ischemicTerms.some(term => diagStr.includes(term))) {
+          if (parsedDiagnosis.recommendations) {
+            parsedDiagnosis.recommendations = parsedDiagnosis.recommendations.map(rec => {
+              const r = rec.toLowerCase();
+              if (r.includes('aine') || r.includes('ibuprofeno') || r.includes('diclofenaco') || r.includes('ketorolaco') || r.includes('naproxeno')) {
+                return 'Administrar Ácido Acetilsalicílico (Aspirina) 300mg si no hay contraindicación. [ALERTA: AINEs OMITIDOS del modelo por contraindicación estricta en patología isquémica]';
+              }
+              return rec;
+            });
+            // Eliminar duplicados exactos si se generaron múltiples reemplazos
+            parsedDiagnosis.recommendations = Array.from(new Set(parsedDiagnosis.recommendations));
+          }
+        }
+
+        // Filtro de Unicidad por CIE-10 en diagnósticos diferenciales
+        if (parsedDiagnosis.differentials) {
+          const seenIcdCodes = new Set<string>();
+          parsedDiagnosis.differentials = parsedDiagnosis.differentials.filter(diff => {
+            if (!diff.icdCode || diff.icdCode.trim() === '') return true; // Keep those without code
+            const code = diff.icdCode.trim().toUpperCase();
+            if (seenIcdCodes.has(code)) {
+              return false; // Eliminar clon
+            }
+            seenIcdCodes.add(code);
+            return true;
+          });
+        }
+
         // Validate risk assessment levels
         if (parsedDiagnosis.riskAssessment) {
           parsedDiagnosis.riskAssessment = parsedDiagnosis.riskAssessment.map(risk => {
