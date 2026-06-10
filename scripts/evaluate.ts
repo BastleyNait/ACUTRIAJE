@@ -1,28 +1,28 @@
 import fs from 'fs';
 import path from 'path';
 
-// Interfaz para la salida esperada del LLM
 interface LLMResponse {
   diagnostico_presuntivo: string;
   codigo_cie10: string;
-  prioridad: string;
+  prioridad: string | number;
   razonamiento: string;
   especialidad_derivacion?: string;
 }
 
 // Configuración
 const API_URL = 'http://localhost:3000/api/triage/eval';
-const INPUT_FILE = path.join(process.cwd(), 'groundtruth.json');
+// ASEGÚRATE de que este archivo sea el JSON generado en tu Colab
+const INPUT_FILE = path.join(process.cwd(), 'entregable_rag_dual_medgemma.json'); 
 const OUTPUT_FILE = path.join(process.cwd(), 'metrics.json');
 const REPORT_FILE = path.join(process.cwd(), 'public', 'report.html');
-const MAX_SAMPLES = 10;
+const MAX_SAMPLES = 10; // Cambiar a 500 para la corrida final
 
-// Helper para calcular métricas de clasificación multiclase (Macro)
+// Funciones vitales estándar de control ambulatorio (simulando interfaz clínica)
+const VITALS_TEMPLATE = " SV: PA 125/82 mmHg, FC 78 bpm, Temp 36.6 °C, SpO2 98%.";
+
 function calculateMetrics(yTrue: string[], yPred: string[]) {
   const classes = Array.from(new Set([...yTrue, ...yPred]));
-  let macroPrecision = 0;
-  let macroRecall = 0;
-  let macroF1 = 0;
+  let macroPrecision = 0, macroRecall = 0, macroF1 = 0;
 
   for (const cls of classes) {
     let tp = 0, fp = 0, fn = 0;
@@ -79,8 +79,8 @@ async function runEvaluation() {
       { name: 'PCL_RAG', useRag1: true, useRag2: true }
     ];
 
-    // Formatear el input como un string unificado para simular lo que mandaría el usuario
-    const inputString = `Motivo: ${record.input.motivo_consulta}. Síntomas: ${record.input.sintomas_presentes.join(', ')}. SV: PA ${record.input.signos_vitales.PA}, FC ${record.input.signos_vitales.FC}. Antecedentes: ${record.input.antecedentes_personales}.`;
+    // Se lee la queja base del Colab y se añaden las funciones vitales
+    const inputString = `${record.queja_actual}${VITALS_TEMPLATE}`;
 
     for (const test of tests) {
       const start = Date.now();
@@ -92,8 +92,9 @@ async function runEvaluation() {
           method: 'POST',
           headers: { 'Content-Type': 'application/json' },
           body: JSON.stringify({
-            id_paciente: record.id_paciente,
-            queja_actual: inputString, // El endpoint recibía queja_actual
+            queja_actual: inputString,
+            contexto_B1: record.contexto_B1 || "",
+            contexto_PCL_RAG: record.contexto_PCL_RAG || "",
             useRag1: test.useRag1,
             useRag2: test.useRag2
           })
@@ -101,7 +102,6 @@ async function runEvaluation() {
 
         const json = await res.json();
         
-        // Verificamos si devolvió correctamente el json estructurado
         if (!json.success || !json.data.diagnostico_presuntivo) {
           isFormatError = true;
         } else {
@@ -117,28 +117,28 @@ async function runEvaluation() {
       const conditionResults = results.conditions[test.name as keyof typeof results.conditions];
       conditionResults.tiempos.push(timeMs);
       
-      const expectedEspecialidad = record.ground_truth.especialidad_derivacion || "Desconocida";
-      const expectedPrioridad = record.ground_truth.prioridad || "0";
+      // Adaptación al JSON de Colab
+      const expectedEspecialidad = record.ground_truth || "Desconocida";
+      const expectedPrioridad = "5"; // Consultas externas son prioridad 5 por defecto
       
       let predEspecialidad = "ErrorFormato";
       let predPrioridad = "ErrorFormato";
 
       if (!isFormatError && parsedData) {
-        // Normalizamos strings para que "Cardiología" sea igual a "cardiología"
         predEspecialidad = parsedData.especialidad_derivacion || "FaltaCampo";
-        predPrioridad = parsedData.prioridad || "FaltaCampo";
+        predPrioridad = String(parsedData.prioridad || "FaltaCampo");
       }
 
       conditionResults.trueEspec.push(expectedEspecialidad.toLowerCase().trim());
       conditionResults.predEspec.push(predEspecialidad.toLowerCase().trim());
-      conditionResults.truePrio.push(expectedPrioridad.toString().trim());
-      conditionResults.predPrio.push(predPrioridad.toString().trim());
+      conditionResults.truePrio.push(expectedPrioridad.trim());
+      conditionResults.predPrio.push(predPrioridad.trim());
 
       const isCorrect = (expectedEspecialidad.toLowerCase().trim() === predEspecialidad.toLowerCase().trim());
 
       conditionResults.detalles.push({
         id_paciente: record.id_paciente,
-        ground_truth: record.ground_truth,
+        ground_truth_especialidad: expectedEspecialidad,
         llm_response: parsedData,
         isCorrect,
         isFormatError,
@@ -147,7 +147,6 @@ async function runEvaluation() {
     }
   }
 
-  // Calcular métricas finales y estructurarlas
   const finalMetrics = {
     totalSamples: results.totalEvaluated,
     metrics: Object.keys(results.conditions).map((condKey) => {
@@ -157,9 +156,6 @@ async function runEvaluation() {
       const metricsEspecialidad = calculateMetrics(cond.trueEspec, cond.predEspec);
       const metricsPrioridad = calculateMetrics(cond.truePrio, cond.predPrio);
 
-      // Aproximación RAGAS: Como no tenemos otro LLM evaluando la fe en el contexto (Faithfulness) 
-      // ni la precisión del contexto recuperado, hacemos un proxy: 
-      // (F1 Especialidad + F1 Prioridad + Tasa de éxito de formato) / 3
       const formatSuccessRate = 1 - (cond.predEspec.filter(e => e === "errorformato").length / results.totalEvaluated);
       const ragasScoreApprox = (metricsEspecialidad.f1 + metricsPrioridad.f1 + formatSuccessRate) / 3;
 
@@ -180,8 +176,6 @@ async function runEvaluation() {
 
   fs.writeFileSync(OUTPUT_FILE, JSON.stringify({ summary: finalMetrics, raw: results }, null, 2));
   console.log(`Evaluación completa. Métricas guardadas en ${OUTPUT_FILE}`);
-  
-  // Generar un HTML con gráficas usando Chart.js
   generarHTML(finalMetrics.metrics);
   console.log(`¡Gráficas dinámicas generadas en ${REPORT_FILE}! Ábrelo en tu navegador.`);
 }
@@ -228,7 +222,6 @@ function generarHTML(metrics: any[]) {
     
     const labels = ${JSON.stringify(labels)};
     
-    // Gráfica de Precision, Recall, F1
     new Chart(document.getElementById('chartEspecialidad'), {
       type: 'bar',
       data: {
@@ -239,20 +232,9 @@ function generarHTML(metrics: any[]) {
           { label: 'F1-Score (%)', data: ${JSON.stringify(f1s)}, backgroundColor: '#34d399', borderRadius: 4 }
         ]
       },
-      options: { 
-        responsive: true, 
-        plugins: { 
-          title: { display: true, text: 'Métricas de Especialidad Médica', color: '#f8fafc', font: { size: 16 } }, 
-          legend: { position: 'bottom' } 
-        }, 
-        scales: { 
-          y: { beginAtZero: true, max: 100, grid: { color: '#334155' } }, 
-          x: { grid: { display: false } } 
-        } 
-      }
+      options: { responsive: true, plugins: { title: { display: true, text: 'Métricas de Especialidad Médica', color: '#f8fafc', font: { size: 16 } }, legend: { position: 'bottom' } }, scales: { y: { beginAtZero: true, max: 100, grid: { color: '#334155' } }, x: { grid: { display: false } } } }
     });
 
-    // Gráfica de RAGAS aproximado
     new Chart(document.getElementById('chartRagas'), {
       type: 'bar',
       data: {
@@ -261,17 +243,7 @@ function generarHTML(metrics: any[]) {
           { label: 'RAGAS Score Approx (%)', data: ${JSON.stringify(ragas)}, backgroundColor: '#fbbf24', borderRadius: 4 }
         ]
       },
-      options: { 
-        responsive: true, 
-        plugins: { 
-          title: { display: true, text: 'RAGAS Approx (Proxy)', color: '#f8fafc', font: { size: 16 } }, 
-          legend: { position: 'bottom' } 
-        }, 
-        scales: { 
-          y: { beginAtZero: true, max: 100, grid: { color: '#334155' } }, 
-          x: { grid: { display: false } } 
-        } 
-      }
+      options: { responsive: true, plugins: { title: { display: true, text: 'RAGAS Approx (Proxy)', color: '#f8fafc', font: { size: 16 } }, legend: { position: 'bottom' } }, scales: { y: { beginAtZero: true, max: 100, grid: { color: '#334155' } }, x: { grid: { display: false } } } }
     });
   </script>
 </body>
