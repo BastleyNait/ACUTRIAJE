@@ -62,21 +62,23 @@ export const MOCK_DIAGNOSIS: DiagnosisResult = {
       condition: 'Neumonía Bacteriana',
       probability: 87,
       evidence: ['Opacidad en LID en radiografía', 'Fiebre >38.5°C', 'Leucocitosis', 'Crepitantes en auscultación'],
-      icdCode: 'J18.0',
     },
     {
       condition: 'Derrame Pleural',
       probability: 34,
       evidence: ['Velamiento costodiafragmático', 'Matidez a la percusión'],
-      icdCode: 'J90',
     },
     {
       condition: 'Tuberculosis Pulmonar',
       probability: 18,
       evidence: ['Patrón radiológico compatible', 'Sudoración nocturna'],
-      icdCode: 'A15.0',
     },
   ],
+  triage: {
+    level: 2,
+    score: 80,
+    notes: 'Paciente con compromiso respiratorio agudo y riesgo de sepsis. Requiere evaluación especializada pronta.'
+  },
   riskAssessment: [
     {
       condition: 'Sepsis secundaria',

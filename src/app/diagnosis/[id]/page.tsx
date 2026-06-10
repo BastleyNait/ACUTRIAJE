@@ -158,6 +158,29 @@ export default function DiagnosisPage({ params }: { params: Promise<{ id: string
           {/* ── Left Column ────────────────────────────── */}
           <div style={{ display: 'flex', flexDirection: 'column', gap: 24 }}>
 
+            {/* Triage Metric Panel */}
+            {diagnosis.triage && (
+              <div className="glass-card-elevated" style={{ padding: 24, display: 'flex', gap: 20, alignItems: 'center' }}>
+                <div style={{
+                  width: 64, height: 64, borderRadius: 32,
+                  background: diagnosis.triage.level <= 2 ? 'var(--danger-500)' : diagnosis.triage.level === 3 ? 'var(--warning-500)' : 'var(--success-500)',
+                  display: 'flex', alignItems: 'center', justifyContent: 'center',
+                  color: '#fff', fontSize: 28, fontWeight: 700, fontFamily: 'var(--font-mono)',
+                  boxShadow: `0 0 20px ${diagnosis.triage.level <= 2 ? 'rgba(239,68,68,0.4)' : diagnosis.triage.level === 3 ? 'rgba(245,158,11,0.4)' : 'rgba(34,197,94,0.4)'}`
+                }}>
+                  L{diagnosis.triage.level}
+                </div>
+                <div style={{ flex: 1 }}>
+                  <h3 style={{ fontSize: 18, fontWeight: 600, color: 'var(--white-100)', marginBottom: 4 }}>Nivel de Triage</h3>
+                  <p style={{ fontSize: 13, color: 'var(--white-400)', lineHeight: 1.5 }}>{diagnosis.triage.notes}</p>
+                </div>
+                <div style={{ textAlign: 'right' }}>
+                  <div style={{ fontSize: 24, fontWeight: 700, color: 'var(--white-200)', fontFamily: 'var(--font-mono)' }}>{diagnosis.triage.score}<span style={{fontSize: 14, color: 'var(--white-500)'}}>/100</span></div>
+                  <div style={{ fontSize: 11, color: 'var(--white-500)', textTransform: 'uppercase', letterSpacing: '0.05em' }}>Severidad</div>
+                </div>
+              </div>
+            )}
+
             {/* Primary Diagnosis */}
             <div className="glass-card-elevated primary-diag-card" style={{ padding: 28, position: 'relative', overflow: 'hidden' }}>
               {/* Top accent line */}
@@ -230,9 +253,6 @@ export default function DiagnosisPage({ params }: { params: Promise<{ id: string
                         </div>
                         <div>
                           <div style={{ fontSize: 15, fontWeight: 600, color: 'var(--white-100)' }}>{d.condition}</div>
-                          {d.icdCode && (
-                            <div style={{ fontSize: 11, color: 'var(--white-600)', fontFamily: 'var(--font-mono)' }}>CIE-10: {d.icdCode}</div>
-                          )}
                         </div>
                       </div>
                       <div style={{ fontFamily: 'var(--font-mono)', fontSize: 18, fontWeight: 700, color: i === 0 ? 'var(--cyan-400)' : 'var(--white-400)' }}>

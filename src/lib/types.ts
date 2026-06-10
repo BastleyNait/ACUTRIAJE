@@ -57,6 +57,12 @@ export interface MedicalImage {
   notes?: string;
 }
 
+export interface TriageMetric {
+  level: 1 | 2 | 3 | 4 | 5;
+  score: number;
+  notes: string;
+}
+
 export interface DiagnosisResult {
   id: string;
   primaryDiagnosis: string;
@@ -64,6 +70,7 @@ export interface DiagnosisResult {
   differentials: DifferentialDiagnosis[];
   riskAssessment: RiskAssessment[];
   referrals: ReferralRecommendation[];
+  triage?: TriageMetric;
   analysisNotes: string;
   analyzedAt: string;
 }
@@ -72,7 +79,6 @@ export interface DifferentialDiagnosis {
   condition: string;
   probability: number;
   evidence: string[];
-  icdCode?: string;
 }
 
 export interface RiskAssessment {
