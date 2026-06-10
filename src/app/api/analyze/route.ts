@@ -232,17 +232,17 @@ export async function POST(req: Request) {
       ? images.map((img: any, i: number) => `Imagen ${i+1} (${img.type}): Región anatómica ${img.region || 'No especificada'}. Notas clínicas de la imagen: ${img.notes || 'Sin observaciones.'}`).join('\n')
       : 'No se cargaron imágenes médicas.';
 
-    const systemPrompt = `Actúa como un médico especialista de primer nivel. Analiza el caso del paciente y su historial clínico. Debes generar un análisis de diagnóstico diferencial, evaluación de riesgo, recomendaciones de tratamiento/seguimiento, y derivaciones a especialidades en español.
+    const systemPrompt = `Actúa como un médico especialista de primer nivel. Analiza el caso del paciente y su historial clínico. Debes generar un análisis de diagnóstico diferencial, evaluación de riesgo y derivaciones a especialidades en español.
 El resultado debe ser un objeto JSON que siga exactamente la siguiente especificación técnica:
 {
-  "primaryDiagnosis": "Diagnóstico principal resumido (p. ej., Neumonía Lobar LID)",
+  "primaryDiagnosis": "Nombre técnico de la enfermedad principal (p. ej., Infarto Agudo de Miocardio)",
   "confidence": number (entre 1 y 100),
   "differentials": [
     {
       "condition": "Nombre de la enfermedad diferencial",
       "probability": number (entre 1 y 100),
-      "evidence": ["Evidencia 1 del caso", "Evidencia 2 del caso"],
-      "icdCode": "Código CIE-10 aproximado si lo sabes, o dejar en blanco"
+      "evidence": ["Justificación clínica estricta 1 de por qué sospechas esto", "Justificación clínica estricta 2"],
+      "icdCode": "Código CIE-10 exacto y válido para esta condición (obligatorio)"
     }
   ],
   "riskAssessment": [
@@ -358,8 +358,6 @@ Analiza este caso y devuélveme el JSON de diagnóstico.`;
               urgency: ['inmediata', 'dentro de 48h', 'esta semana', 'rutina'].includes(ref.urgency) ? ref.urgency : 'esta semana'
             };
           });
-        }
-
         }
 
         // Filtro de Unicidad por CIE-10 en diagnósticos diferenciales
