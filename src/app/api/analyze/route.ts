@@ -334,7 +334,10 @@ Analiza este caso y devuélveme el JSON de diagnóstico.`;
           stream: false,
           format: 'json',
           options: {
-            temperature: 0.1, // low temp for clinical precision
+            temperature: 0.15,
+            repeat_penalty: 1.3,
+            repeat_last_n: 64,
+            top_p: 0.9,
             num_predict: 2048
           }
         }),

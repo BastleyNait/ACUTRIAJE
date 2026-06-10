@@ -125,7 +125,10 @@ Responde únicamente con un objeto JSON válido con la siguiente estructura:
         stream: false,
         format: 'json',
         options: {
-          temperature: 0.1 // Baja temperatura para reducir alucinaciones
+          temperature: 0.15,
+          repeat_penalty: 1.3,
+          repeat_last_n: 64,
+          top_p: 0.9
         }
       })
     });
