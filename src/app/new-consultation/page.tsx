@@ -204,7 +204,7 @@ export default function NewConsultationPage() {
       { value: 35, label: 'Analizando historial clínico...' },
       { value: 60, label: 'Evaluando imágenes médicas con IA...' },
       { value: 80, label: 'Generando diagnósticos diferenciales...' },
-      { value: 95, label: 'Sintetizando derivaciones y recomendaciones...' }
+      { value: 95, label: 'Sintetizando derivaciones y factores de riesgo...' }
     ];
 
     for (const stepInfo of progressSteps) {

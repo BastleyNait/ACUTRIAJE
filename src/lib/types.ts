@@ -63,7 +63,6 @@ export interface DiagnosisResult {
   confidence: number;
   differentials: DifferentialDiagnosis[];
   riskAssessment: RiskAssessment[];
-  recommendations: string[];
   referrals: ReferralRecommendation[];
   analysisNotes: string;
   analyzedAt: string;

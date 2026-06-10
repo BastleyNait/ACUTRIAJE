@@ -13,7 +13,7 @@ function generateSmartMock(patientData: any, clinicalData: any, imagesData: any[
   let confidence = 75;
   let differentials: DifferentialDiagnosis[] = [];
   let riskAssessment: RiskAssessment[] = [];
-  let recommendations: string[] = [];
+
   let referrals: ReferralRecommendation[] = [];
   let notes = 'Análisis clínico asistido por IA (Modo Simulación Inteligente). ';
 
@@ -61,12 +61,7 @@ function generateSmartMock(patientData: any, clinicalData: any, imagesData: any[
           score: temp > 38.5 ? 65 : 30
         }
       ];
-      recommendations = [
-        'Iniciar antibioticoterapia empírica según guías locales (p. ej., Levofloxacino 750mg c/24h o Amoxicilina/Clavulánico)',
-        'Monitorear estrechamente la saturación de oxígeno. Mantener SpO2 >94%',
-        'Realizar hemocultivo y cultivo de esputo antes de iniciar antibióticos',
-        'Radiografía de tórax PA y lateral de control en 48 horas o si hay descompensación'
-      ];
+
       referrals = [
         {
           specialty: 'neumología',
@@ -113,12 +108,7 @@ function generateSmartMock(patientData: any, clinicalData: any, imagesData: any[
           score: 60
         }
       ];
-      recommendations = [
-        'Realizar Electrocardiograma (EKG) de 12 derivaciones inmediatamente',
-        'Dosar troponinas cardíacas seriadas (al ingreso, a las 3 y 6 horas)',
-        'Administrar Ácido Acetilsalicílico (Aspirina) 300mg VO masticado si no hay contraindicación',
-        'Reposo absoluto en cama y monitorización continua del ritmo cardíaco'
-      ];
+
       referrals = [
         {
           specialty: 'cardiología',
@@ -160,11 +150,7 @@ function generateSmartMock(patientData: any, clinicalData: any, imagesData: any[
         score: 50
       }
     ];
-    recommendations = [
-      'Prescribir triptanes (p. ej., Sumatriptán 50mg VO) al inicio del dolor o AINEs fuertes (Ketoprofeno/Naproxeno)',
-      'Reposo en habitación oscura y libre de ruidos',
-      'Identificar y evitar factores desencadenantes (dieta, estrés, sueño alterado)'
-    ];
+
     referrals = [
       {
         specialty: 'neurología',
@@ -200,11 +186,7 @@ function generateSmartMock(patientData: any, clinicalData: any, imagesData: any[
         score: 45
       }
     ];
-    recommendations = [
-      'Tratamiento sintomático con Paracetamol 500mg c/8h para la fiebre y malestar',
-      'Hidratación oral abundante',
-      'Control de signos de alarma (disnea, cianosis, dolor torácico)'
-    ];
+
     referrals = [
       {
         specialty: 'medicina interna',
@@ -222,7 +204,6 @@ function generateSmartMock(patientData: any, clinicalData: any, imagesData: any[
     confidence,
     differentials,
     riskAssessment,
-    recommendations,
     referrals,
     analysisNotes: notes,
     analyzedAt: new Date().toISOString()
@@ -271,10 +252,6 @@ El resultado debe ser un objeto JSON que siga exactamente la siguiente especific
       "factors": ["Factor de riesgo 1", "Factor de riesgo 2"],
       "score": number (entre 1 y 100)
     }
-  ],
-  "recommendations": [
-    "Recomendación médica 1 en infinitivo (p. ej., Iniciar antibioticoterapia)",
-    "Recomendación médica 2"
   ],
   "referrals": [
     {
@@ -383,22 +360,6 @@ Analiza este caso y devuélveme el JSON de diagnóstico.`;
           });
         }
 
-        // Hard Constraints: AINEs contraindicados en patología isquémica (IAM, Angina)
-        const ischemicTerms = ['infarto', 'iam', 'isquemia', 'isquémico', 'angina', 'coronari'];
-        const diagStr = (parsedDiagnosis.primaryDiagnosis || '').toLowerCase();
-        
-        if (ischemicTerms.some(term => diagStr.includes(term))) {
-          if (parsedDiagnosis.recommendations) {
-            parsedDiagnosis.recommendations = parsedDiagnosis.recommendations.map(rec => {
-              const r = rec.toLowerCase();
-              if (r.includes('aine') || r.includes('ibuprofeno') || r.includes('diclofenaco') || r.includes('ketorolaco') || r.includes('naproxeno')) {
-                return 'Administrar Ácido Acetilsalicílico (Aspirina) 300mg si no hay contraindicación. [ALERTA: AINEs OMITIDOS del modelo por contraindicación estricta en patología isquémica]';
-              }
-              return rec;
-            });
-            // Eliminar duplicados exactos si se generaron múltiples reemplazos
-            parsedDiagnosis.recommendations = Array.from(new Set(parsedDiagnosis.recommendations));
-          }
         }
 
         // Filtro de Unicidad por CIE-10 en diagnósticos diferenciales

@@ -352,34 +352,7 @@ export default function DiagnosisPage({ params }: { params: Promise<{ id: string
               </div>
             </div>
 
-            {/* Recommendations */}
-            <div className="glass-card" style={{ padding: 20 }}>
-              <div style={{ display: 'flex', alignItems: 'center', gap: 8, marginBottom: 16 }}>
-                <Activity size={16} style={{ color: 'var(--success-500)' }} />
-                <h3 style={{ fontSize: 15, fontWeight: 600 }}>Recomendaciones Clínicas</h3>
-              </div>
-              <div style={{ display: 'flex', flexDirection: 'column', gap: 10 }}>
-                {diagnosis.recommendations.map((rec, i) => (
-                  <div key={i} className="recommendation-item" style={{ display: 'flex', gap: 10, alignItems: 'flex-start' }}>
-                    <div style={{
-                      width: 22,
-                      height: 22,
-                      borderRadius: 5,
-                      background: 'var(--success-glow)',
-                      border: '1px solid rgba(16,217,138,0.2)',
-                      display: 'flex',
-                      alignItems: 'center',
-                      justifyContent: 'center',
-                      flexShrink: 0,
-                      marginTop: 1,
-                    }}>
-                      <CheckCircle2 size={12} style={{ color: 'var(--success-500)' }} />
-                    </div>
-                    <p style={{ fontSize: 13, color: 'var(--white-300)', lineHeight: 1.6 }}>{rec}</p>
-                  </div>
-                ))}
-              </div>
-            </div>
+
 
           </div>
         </div>
